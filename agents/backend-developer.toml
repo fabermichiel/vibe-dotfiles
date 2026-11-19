@@ -32,9 +32,6 @@ permission = "always"
 [tools.grep]
 permission = "always"
 
-[tools.bash]
-permission = "ask"
-
 [tools.web_search]
 permission = "ask"
 

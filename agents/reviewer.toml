@@ -28,9 +28,6 @@ permission = "always"
 [tools.write_file]
 permission = "ask"
 
-[tools.bash]
-permission = "ask"
-
 [tools.web_search]
 permission = "ask"
 
