@@ -19,7 +19,8 @@ enabled_tools = [
     "todo",
     "ask_user_question",
     "task",
-    "subagent.spawn"
+    "subagent.spawn",
+    "skill"
 ]
 
 [tools.read_file]
@@ -52,3 +53,6 @@ permission = "ask"
 [tools.subagent.spawn]
 permission = "always"
 
+
+[tools.skill]
+permission = "always"

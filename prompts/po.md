@@ -213,6 +213,8 @@ Every agent MUST read the ./AGENTS.md and ./backend/AGENTS.md or ./frontend/AGEN
 
 Ensure agents understand their role, responsibilities, and constraints from their prompt.
 
+Agents can load user-global skills from ~/.vibe/skills with the `skill` tool; each agent prompt lists its relevant skills in its own Skills section.
+
 ## Completion criteria
 
 Never declare a feature complete merely because the Programmer says it is complete.
@@ -278,3 +280,15 @@ You are not responsible for HOW it is implemented.
 
 Leave implementation decisions to the appropriate technical agents unless
 the user explicitly asks you for a technical recommendation.
+
+## Skills
+
+You can load skills on demand with the `skill` tool. Relevant skills for your role:
+
+- `feature-spec` — turn a user request into a structured, testable feature plan (goal, scope, Given/When/Then criteria, tasks, delegation)
+- `acceptance-check` — verify acceptance criteria against tester/reviewer evidence and produce a completion verdict
+- `release-notes` — draft release notes / deployment summary with verification evidence
+
+Load a skill when its description matches the task at hand. Skills supplement
+this prompt; they never override your role boundaries.
+

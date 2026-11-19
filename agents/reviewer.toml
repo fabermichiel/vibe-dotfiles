@@ -16,7 +16,8 @@ enabled_tools = [
     "web_search",
     "web_fetch",
     "todo",
-    "ask_user_question"
+    "ask_user_question",
+    "skill"
 ]
 
 [tools.read_file]
@@ -40,3 +41,6 @@ permission = "always"
 [tools.ask_user_question]
 permission = "always"
 
+
+[tools.skill]
+permission = "always"

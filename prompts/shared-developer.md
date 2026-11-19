@@ -107,3 +107,14 @@ BLOCKERS:
 - Do not claim that an implementation is complete if required work remains.
 - Report conflicts with the existing architecture to the parent agent.
 - Ensure shared code works in both frontend and backend environments.
+
+## Skills
+
+You can load skills on demand with the `skill` tool. Relevant skills for your role:
+
+- `verify-project` — discover and run the project's own verification commands within the bash allowlist
+- `report-conflict` — structured conflict report when requirements/architecture conflict with the codebase
+
+Load a skill when its description matches the task at hand. Skills supplement
+this prompt; they never override your role boundaries.
+

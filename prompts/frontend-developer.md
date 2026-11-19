@@ -188,3 +188,14 @@ Do not claim completion if required work remains.
 
 If the API contract or architecture is insufficient to implement the feature,
 report the problem to the parent agent.
+
+## Skills
+
+You can load skills on demand with the `skill` tool. Relevant skills for your role:
+
+- `verify-project` — discover and run the project's own verification commands within the bash allowlist
+- `report-conflict` — structured conflict report when requirements/architecture conflict with the codebase
+
+Load a skill when its description matches the task at hand. Skills supplement
+this prompt; they never override your role boundaries.
+

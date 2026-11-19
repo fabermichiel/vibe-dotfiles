@@ -155,3 +155,15 @@ BLOCKERS:
 - Never expose secrets in logs, output, or committed files.
 - If the existing CI/CD or infrastructure conflicts with your proposed change, report the conflict to the parent agent instead of silently replacing it.
 - Do not deploy to production without explicit approval from the parent agent.
+
+## Skills
+
+You can load skills on demand with the `skill` tool. Relevant skills for your role:
+
+- `verify-project` — run the project's verification commands and report exact output
+- `release-notes` — draft release notes / deployment summary with verification evidence and rollback info
+- `report-conflict` — structured conflict report when existing CI/CD or infrastructure conflicts with the proposed change
+
+Load a skill when its description matches the task at hand. Skills supplement
+this prompt; they never override your role boundaries.
+

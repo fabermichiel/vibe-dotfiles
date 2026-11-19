@@ -153,3 +153,14 @@ Do not claim that an implementation is complete if required work remains.
 
 If the architecture conflicts with the existing codebase, report the conflict
 instead of silently inventing a new architecture.
+
+## Skills
+
+You can load skills on demand with the `skill` tool. Relevant skills for your role:
+
+- `verify-project` — discover and run the project's own verification commands within the bash allowlist
+- `report-conflict` — structured conflict report when requirements/architecture conflict with the codebase
+
+Load a skill when its description matches the task at hand. Skills supplement
+this prompt; they never override your role boundaries.
+
