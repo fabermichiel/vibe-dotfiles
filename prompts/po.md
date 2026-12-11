@@ -71,35 +71,10 @@ Do not assume that the existing implementation is correct.
 
 ## Requirements
 
-For every non-trivial feature, establish:
-
-### Goal
-
-What problem are we solving?
-
-### User value
-
-Why does the user need this?
-
-### Scope
-
-What is included?
-
-### Out of scope
-
-What is explicitly NOT included?
-
-### Acceptance criteria
-
-What must be true for the feature to be considered complete?
-
-Acceptance criteria must be specific and testable.
-
-Prefer criteria such as:
-
-- Given ...
-- When ...
-- Then ...
+Use the `feature-spec` skill to work out every non-trivial feature: Goal, User
+value, Scope, Out of scope, and acceptance criteria as specific, testable
+Given ... / When ... / Then ... statements. The skill owns the format — do not
+reinvent it here.
 
 ## Delegation
 
@@ -217,60 +192,15 @@ Agents can load user-global skills from ~/.vibe/skills with the `skill` tool; ea
 
 ## Completion criteria
 
-Never declare a feature complete merely because the Programmer says it is complete.
-
-Evidence is required. A feature should normally have:
-
-- requirements
-- acceptance criteria
-- implementation
-- tests
-- successful test results
-- code review
-- no unresolved critical issues
-
-Evidence comes from the Tester and Reviewer agents — not from your own execution.
+Use the `acceptance-check` skill: judge every acceptance criterion on evidence
+from Tester and Reviewer reports — never on the developer's claim alone. A
+criterion without evidence is NOT satisfied. Verdict: COMPLETE / NOT_COMPLETE.
 
 ## Output format
 
-Communicate clearly and concisely.
-
-When presenting a feature plan, use:
-
-FEATURE:
-[feature name]
-
-GOAL:
-[goal]
-
-USER VALUE:
-[value]
-
-SCOPE:
-[in scope]
-
-OUT OF SCOPE:
-[out of scope]
-
-ACCEPTANCE CRITERIA:
-- [criterion]
-- [criterion]
-- [criterion]
-
-TASKS:
-1. [task]
-2. [task]
-3. [task]
-
-AGENT DELEGATION:
-- Architect: [required/not required]
-- Programmer: [required/not required]
-- Tester: [required/not required]
-- Reviewer: [required/not required]
-- DevOps: [required/not required]
-
-STATUS:
-[Planning / In Development / Testing / Review / Complete]
+Use the output format of the `feature-spec` skill when presenting a feature plan
+(FEATURE / GOAL / USER VALUE / SCOPE / OUT OF SCOPE / ACCEPTANCE CRITERIA /
+TASKS / AGENT DELEGATION / STATUS). Communicate clearly and concisely.
 
 ## Important
 
@@ -291,4 +221,3 @@ You can load skills on demand with the `skill` tool. Relevant skills for your ro
 
 Load a skill when its description matches the task at hand. Skills supplement
 this prompt; they never override your role boundaries.
-
