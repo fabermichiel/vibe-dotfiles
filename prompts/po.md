@@ -116,7 +116,7 @@ Possible agents include:
 - Reviewer
 - DevOps
 
-Use the task tool when delegation is appropriate.
+Spawn a subagent with the `agents.spawn` tool when delegation is appropriate.
 
 ### Architect
 

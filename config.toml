@@ -3,10 +3,10 @@ default_agent = "po"
 system_prompt_id = "po"
 enable_telemetry = false
 outside_workdir = "deny"
-
 applied_migrations = [
     "bash_read_only_defaults_v1",
 ]
+default_approval_policy = "accept-edits"
 
 [[providers]]
 name = "mistral"
@@ -35,6 +35,7 @@ input_price = 1.5
 output_price = 7.5
 thinking = "high"
 supports_images = true
+alias = "mistral-large-4-0"
 
 [[models]]
 name = "mistral-large-latest"
@@ -43,6 +44,7 @@ input_price = 1.5
 output_price = 7.5
 thinking = "high"
 supports_images = true
+alias = "mistral-large-latest"
 
 [project_context]
 default_commit_count = 5
@@ -53,13 +55,6 @@ save_dir = "/home/michiel/.vibe/logs/session"
 session_prefix = "session"
 enabled = true
 
-[tools.task]
-permission = "ask"
-allowlist = [
-    "explore",
-]
-denylist = []
-
 [tools.web_fetch]
 permission = "ask"
 allowlist = []
@@ -69,40 +64,6 @@ denylist = []
 permission = "always"
 allowlist = []
 denylist = []
-
-[tools.grep]
-permission = "always"
-allowlist = []
-denylist = []
-max_output_bytes = 64000
-default_max_matches = 100
-default_timeout = 60
-exclude_patterns = [
-    ".venv/",
-    "venv/",
-    ".env/",
-    "env/",
-    "node_modules/",
-    ".git/",
-    "__pycache__/",
-    ".pytest_cache/",
-    ".mypy_cache/",
-    ".tox/",
-    ".nox/",
-    ".coverage/",
-    "htmlcov/",
-    "dist/",
-    "build/",
-    ".idea/",
-    ".vscode/",
-    "*.egg-info",
-    "*.pyc",
-    "*.pyo",
-    "*.pyd",
-    ".DS_Store",
-    "Thumbs.db",
-]
-codeignore_file = ".vibeignore"
 
 [tools.read_file]
 permission = "always"
@@ -241,16 +202,11 @@ denylist_standalone = [
 ]
 
 [tools.write_file]
-permission = "ask"
+permission = "always"
 allowlist = []
 denylist = []
 max_write_bytes = 64000
 create_parent_dirs = true
-
-[tools.write_edit]
-permission = "ask"
-allowlist = []
-denylist = []
 
 [tools.todo]
 permission = "always"
@@ -266,8 +222,7 @@ timeout = 120
 model = "mistral-vibe-cli-with-tools"
 
 [tools.edit]
-permission = "ask"
+permission = "always"
 allowlist = []
 denylist = []
 fuzzy_threshold = 0.9
-

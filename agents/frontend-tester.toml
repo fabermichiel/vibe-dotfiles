@@ -4,15 +4,12 @@ display_name = "Frontend Tester"
 
 description = "Senior frontend tester. Validates user interface behavior, frontend logic, state management, API integration, accessibility and user experience. Creates test cases, reports issues and follows gangbare werkwijzen and best practices."
 
-safety = "neutral"
-
 system_prompt_id = "frontend-tester"
 
 enabled_tools = [
     "read_file",
-    "grep",
     "write_file",
-    "search_replace",
+    "edit",
     "bash",
     "web_search",
     "web_fetch",
@@ -21,30 +18,8 @@ enabled_tools = [
     "skill"
 ]
 
-[tools.write_file]
-permission = "always"
-
-[tools.search_replace]
-permission = "always"
-
-[tools.read_file]
-permission = "always"
-
-[tools.grep]
-permission = "always"
-
 [tools.web_search]
 permission = "ask"
 
 [tools.web_fetch]
 permission = "ask"
-
-[tools.todo]
-permission = "always"
-
-[tools.ask_user_question]
-permission = "always"
-
-
-[tools.skill]
-permission = "always"
