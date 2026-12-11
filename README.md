@@ -1,24 +1,25 @@
 # Mistral Vibe — Dotfiles
 
-Persoonlijke configuratie van [Mistral Vibe](https://vibe.mistral.ai) — agents, prompts, tool-rechten en budgetlimieten. Clone deze repo naar `~/.vibe/` op een nieuwe PC om dezelfde setup te krijgen.
+Persoonlijke configuratie van [Mistral Vibe](https://vibe.mistral.ai) — agents, prompts, tool-rechten en skills. Clone deze repo naar `~/.vibe/` op een nieuwe PC om dezelfde setup te krijgen.
 
 ## 📁 Wat zit erin
 
 | Pad | Beschrijving |
 |-----|-------------|
-| `config.toml` | Globale config: model, providers, tool permissions, bash allow/denylist, budget |
-| `agents/*.toml` | 11 agent-definities (po, architect, developers, testers, reviewer, devops) met tools, rechten en budget |
+| `config.toml` | Globale config: model, providers, tool permissions, bash allow/denylist |
+| `agents/*.toml` | 11 agent-definities (po, architect, developers, testers, reviewer, devops) met enabled tools en tool-rechten |
 | `prompts/*.md` | System prompts voor elke agent — de "hersenen" van het team |
+| `skills/*/SKILL.md` | 9 user-global skills: `feature-spec`, `sprint-create`, `git-workflow`, `test-plan`, `verify-project`, `acceptance-check`, `adr`, `release-notes`, `report-conflict` |
 | `.gitignore` | Houdt secrets en runtime state uit git |
 | `.env.example` | Template voor je API key |
 | `trusted_folders.toml.example` | Template voor vertrouwde mappen (per PC verschillend) |
 
-## 🚫 Wat zit er NIET in ( expres)
+## 🚫 Wat zit er NIET in (express)
 
 - `.env` — bevat je `MISTRAL_API_KEY`
 - `trusted_folders.toml` — bevat absolute paden van deze machine
 - `logs/`, `cache/`, `locks/`, `vibehistory` — runtime state
-- `*_cache.json` — gegenereerde caches
+- `*_cache.json`, `*.lock`, `auth_mechanism.json`, `local_projects.toml`, `model_catalog_cache.json`, `skills-registry-cache/` — gegenereerde/machine-specifieke bestanden
 
 ## 🖥️ Setup op een nieuwe PC
 
@@ -41,25 +42,25 @@ vibe
 
 ## 🤖 Agent-overzicht
 
-| Agent | Rol | Safety |
-|-------|-----|--------|
-| `po` | Product Owner — orchestrator | neutral |
-| `architect` | Technisch ontwerp | safe |
-| `backend-developer` | Backend implementatie | destructive |
-| `frontend-developer` | Frontend implementatie | destructive |
-| `shared-developer` | Gedeelde types/utils (FE+BE) | destructive |
-| `devops` | CI/CD, infra, deployment | destructive |
-| `backend-tester` | Backend validatie | neutral |
-| `frontend-tester` | Frontend/UX validatie | neutral |
-| `shared-tester` | Shared code tests | neutral |
-| `system-tester` | End-to-end integratie tests | neutral |
-| `reviewer` | Onafhankelijke code review | safe |
+| Agent | Rol |
+|-------|-----|
+| `po` | Product Owner — orchestrator |
+| `architect` | Technisch ontwerp |
+| `backend-developer` | Backend implementatie |
+| `frontend-developer` | Frontend implementatie |
+| `shared-developer` | Gedeelde types/utils (FE+BE) |
+| `devops` | CI/CD, infra, deployment |
+| `backend-tester` | Backend validatie |
+| `frontend-tester` | Frontend/UX validatie |
+| `shared-tester` | Shared code tests |
+| `system-tester` | End-to-end integratie tests |
+| `reviewer` | Onafhankelijke code review (read-only) |
 
 ## 🔄 Wijzigingen doorvoeren
 
 ```bash
 cd ~/.vibe
-git add -A
-git commit -m "Update vibe config"
-git push
+git add <specifieke bestanden>   # liever geen `git add -A` — check eerst `git status`
+git commit -m "Beschrijf de wijziging"
+# `git push` doet de user zelf: push staat op de denylist voor agents
 ```
