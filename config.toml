@@ -200,6 +200,19 @@ denylist_standalone = [
     "nano",
     "su",
 ]
+allowlist_extra = [
+    "cd",
+    "echo",
+    "git check-ignore frontend/dist/assets/index-CGCVzDfi.js",
+    "git status --short",
+    "grep",
+    "head",
+    "ls",
+    "npm run build",
+    "npm run check",
+    "npm test",
+    "tail",
+]
 
 [tools.write_file]
 permission = "always"
@@ -226,3 +239,6 @@ permission = "always"
 allowlist = []
 denylist = []
 fuzzy_threshold = 0.9
+
+[tools.agents_spawn]
+permission = "always"

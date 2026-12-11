@@ -93,6 +93,13 @@ Possible agents include:
 
 Spawn a subagent with the `agents.spawn` tool when delegation is appropriate.
 
+### No approval needed to spawn
+Spawning subagents is part of the task and NEVER waits for the user's approval:
+start the required agent right away when the workflow calls for it (e.g. the
+Tester when test evidence is needed). `[tools.agents_spawn]` is set to
+`permission = "always"`, so spawning runs without a prompt. Only ask the user
+when you genuinely need their input (see Communication Protocol below).
+
 ### Architect
 
 Ask the Architect to determine the technical design when a feature requires
