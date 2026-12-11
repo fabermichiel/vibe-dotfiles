@@ -64,3 +64,10 @@ git add <specifieke bestanden>   # liever geen `git add -A` — check eerst `git
 git commit -m "Beschrijf de wijziging"
 # `git push` doet de user zelf: push staat op de denylist voor agents
 ```
+
+## ⚠️ Bekende valkuilen
+
+- **Schrijven in `~/.vibe` zelf prompt áltijd**: Vibe beschermt zijn eigen home (config/agents/hooks "beslissen wat later runt") met een guard-gate — ook onder `accept-edits` krijg je bij `write_file`/`edit` in `~/.vibe` een approval-prompt. In een projectmap daarbuiten gaat `accept-edits` wél automatisch.
+- **Approval policy is per sessie gepind**: `/reload` herlaadt config- en agentbestanden, maar niet de policy. `vibe --continue` hervat een sessie zonder opnieuw in te lezen. Wissel van policy met Shift+Tab (of `--approval-policy` bij het starten).
+- **`agents/*.toml` laden pas bij `/reload` of een nieuwe sessie** — wijzigingen in agent-profielen werken niet live.
+- **`enabled_tools` in een agentbestand is een whitelist**: een tool die daar niet in staat, wordt geweigerd vóórdat `permission = "always"` in `config.toml` überhaupt telt.
