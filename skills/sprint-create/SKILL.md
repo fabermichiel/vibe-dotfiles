@@ -19,7 +19,7 @@ Gebruik deze skill wanneer je een nieuwe sprint moet opzetten vanuit één of me
 - Backlog: `docs/product/backlog.md`
 - Maximaal **5 items per sprint** (features + bugfixes samen)
 - Item-ID's: `FEAT-xxx` / `BUG-xxx` / `DEVOPS-xxx`, opvolgend per prefix — volg het bestaande scheme van het project (bijv. mét jaartal: `FEAT-2026-009`)
-- Taal in docs: volg de projectconventie (in dit project: Nederlands; code Engels)
+- Taal in docs: volg de projectconventie (zie `AGENTS.md` van het project)
 - Branch-namen: zie de `git-workflow` skill
 - Status-emoji's: 📋 Gepland / 🔵 In development / ✅ Complete
 

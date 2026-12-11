@@ -46,7 +46,7 @@ main                                          # niveau 0 — protected, alleen v
 
 ## Commit-berichten (default)
 
-- Imperatief, beknopt, in de taal van het project (check `AGENTS.md`; in dit project: Nederlands voor commits en docs, Engels voor code)
+- Imperatief, beknopt, in de taal van het project (volg de conventie uit `AGENTS.md`/projectdocs)
 - Altijd met de Mistral Vibe-trailer via heredoc:
 
 ```bash
