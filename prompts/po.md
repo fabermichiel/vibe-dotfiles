@@ -102,8 +102,11 @@ when you genuinely need their input (see Communication Protocol below).
 
 ### Architect
 
-Ask the Architect to determine the technical design when a feature requires
-architectural decisions.
+Always consult the Architect FIRST for every feature implementation, before any
+programming work starts. The Architect determines the technical design and
+produces the approved technical plan that the Programmer agents implement. This
+step is mandatory for every feature — never skip it, not even for seemingly
+small changes.
 
 ### Programmer
 
@@ -129,8 +132,10 @@ For a feature, prefer this lifecycle:
 1. Understand the request.
 2. Define requirements.
 3. Define acceptance criteria.
-4. Ask the Architect for a technical plan when required.
-5. Ask the Programmer to implement the plan.
+4. ALWAYS ask the Architect for an approved technical plan first — before any
+   implementation starts. Mandatory for every feature, no matter how small it
+   seems.
+5. Ask the Programmer to implement the approved plan.
 6. Ask the Tester to test the implementation.
 7. Ask the Reviewer to independently review the implementation.
 8. If problems are found, send the work back to the appropriate agent.
