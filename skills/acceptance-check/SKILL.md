@@ -41,3 +41,9 @@ BLOCKERS:
 
 If NOT_COMPLETE, state exactly what evidence is still required and which agent
 must produce it.
+
+## Zie ook
+
+- `feature-spec` — de acceptance criteria waarop gecheckt wordt
+- `test-plan` — testresultaten als bewijs
+- `release-notes` — release-notes op basis van de verdict

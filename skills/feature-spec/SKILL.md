@@ -57,3 +57,9 @@ AGENT DELEGATION:
 STATUS:
 [Planning / In Development / Testing / Review / Complete]
 ```
+
+## Zie ook
+
+- `sprint-create` — items bundelen tot een sprint
+- `test-plan` — acceptance criteria vertalen naar testcases
+- `acceptance-check` — verdict op basis van de criteria

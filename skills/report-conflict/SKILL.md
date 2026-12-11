@@ -38,3 +38,9 @@ IMPACT IF UNRESOLVED:
 ```
 
 Do not proceed with your preferred option until the parent agent decides.
+
+## Zie ook
+
+- `adr` — het architectuurbesluit dat conflicteert
+- `feature-spec` — de requirement die conflicteert
+- `acceptance-check` — impact op de acceptance criteria

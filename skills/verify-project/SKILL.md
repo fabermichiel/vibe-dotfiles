@@ -39,3 +39,8 @@ STATUS: [VERIFIED / BLOCKED / NEEDS_CLARIFICATION]
 BLOCKERS:
 - [denied command or missing verification step]
 ```
+
+## Zie ook
+
+- `test-plan` — testcases draaien mee via de project-commando's
+- `release-notes` — verification evidence in de release notes

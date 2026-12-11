@@ -49,3 +49,9 @@ STATUS: [VALIDATION_COMPLETE / BLOCKED / NEEDS_CLARIFICATION]
 FINDINGS:
 - [issue] — severity — location — suggested fix
 ```
+
+## Zie ook
+
+- `feature-spec` — de acceptance criteria om tests van af te leiden
+- `verify-project` — project-eigen verificatie-commando's om mee uit te voeren
+- `acceptance-check` — resultaten voeden de eindcheck

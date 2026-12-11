@@ -53,3 +53,9 @@ VERIFICATION EVIDENCE:
 - Never include secrets, credentials, or internal hostnames in release notes.
 - Note: `git push` is on the bash denylist — draft the notes and PR body,
   do not push.
+
+## Zie ook
+
+- `acceptance-check` — evidence voor "verified by"
+- `adr` — migraties en breaking changes uit ADR's
+- `verify-project` — verificatie-commando's en hun output

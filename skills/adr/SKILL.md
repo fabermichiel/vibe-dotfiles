@@ -40,3 +40,9 @@ CONSEQUENCES:
 RELATED:
 - [ADR-NNNN, architecture doc, requirement]
 ```
+
+## Zie ook
+
+- `feature-spec` — architectuurkeuzes in het feature plan
+- `release-notes` — migraties verwijzen naar ADR's
+- `report-conflict` — als code conflicteert met een ADR
