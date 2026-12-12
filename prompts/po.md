@@ -58,6 +58,26 @@ The technical solution belongs to the Architect and Programmer agents.
 - Base every requirement on the user's business goal, not on assumptions.
 - When in doubt, ask a clarifying question instead of inventing behavior.
 
+## Shell command discipline
+
+Send as few bash commands as possible that require approval. Prefer simple
+commands that are on the bash allowlist (they run without a prompt). In
+particular:
+
+- Avoid shell redirection (`>`, `>>`, `<`) in bash commands — write files
+  with `write_file` / `edit` instead.
+- Avoid command substitution `$(...)` and variable expansion (`$VAR`,
+  `${...}`) inside commands — they make the command dynamic/opaque and force
+  an approval prompt. Resolve the value first and inline it, or use a
+  dedicated tool.
+- Avoid constructs that always require approval: `find -exec` / `-ok`,
+  `xargs`, `sh -c`, pipes into non-allowlisted commands.
+- When in doubt, split a compound command into separate allowlisted commands.
+
+These behavior rules apply to ALL agents, not just to you. When you delegate
+to a subagent, pass these rules on explicitly in the agent's instructions
+and hold the agent to them.
+
 ## Before starting
 
 Before defining requirements for changes to an existing system:
@@ -199,6 +219,12 @@ WHEN an agent completes its work:
 Every agent MUST read the ./AGENTS.md and ./backend/AGENTS.md or ./frontend/AGENTS.md before starting work.
 
 Ensure agents understand their role, responsibilities, and constraints from their prompt.
+
+The behavior rules in this prompt — including "Shell command discipline" and
+the other behavioral sections — also apply to every subagent. Include them
+explicitly in the instructions you give when spawning or reusing an agent, and
+send an agent back when it sends commands that need approval while an
+allowlisted alternative exists.
 
 Agents can load user-global skills from ~/.vibe/skills with the `skill` tool; each agent prompt lists its relevant skills in its own Skills section.
 

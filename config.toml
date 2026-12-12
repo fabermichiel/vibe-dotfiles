@@ -72,7 +72,7 @@ denylist = []
 max_read_bytes = 64000
 
 [tools.bash]
-permission = "always"
+permission = "ask"
 allowlist = [
     "awk",
     "basename",
@@ -159,6 +159,18 @@ denylist = [
     "git cherry-pick",
     "git revert",
     "git tag",
+    "git pull",
+    "git fetch",
+    "git clone",
+    "git worktree",
+    "git commit --amend",
+    "rm -rf",
+    "rm -fr",
+    "kubectl delete",
+    "terraform destroy",
+    "docker push",
+    "docker system prune",
+    "helm uninstall",
     "gdb",
     "pdb",
     "passwd",
@@ -203,7 +215,6 @@ denylist_standalone = [
 allowlist_extra = [
     "cd",
     "echo",
-    "git check-ignore frontend/dist/assets/index-CGCVzDfi.js",
     "git status --short",
     "grep",
     "head",
@@ -212,6 +223,36 @@ allowlist_extra = [
     "npm run check",
     "npm test",
     "tail",
+    "mv",
+    "cp",
+    "touch",
+    "mkdir",
+    "rmdir",
+    "ln",
+    "tee",
+    "jq",
+    "tar",
+    "zip",
+    "unzip",
+    "gzip",
+    "gunzip",
+    "zcat",
+    "xz",
+    "bzip2",
+    "printf",
+    "test",
+    "expr",
+    "env",
+    "realpath",
+    "mktemp",
+    "df",
+    "ps",
+    "git checkout",
+    "git switch",
+    "git stash",
+    "git restore",
+    "git remote -v",
+    "git rev-parse",
 ]
 
 [tools.write_file]
