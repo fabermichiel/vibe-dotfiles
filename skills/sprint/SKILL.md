@@ -29,6 +29,8 @@ Een sprint start **pas ná expliciete instemming van de user**. De PO doet een v
 4. Pas na goedkeuring door de user: sprintdoc schrijven, index + backlog bijwerken, en de git-agent (in samenspraak met de PO) de sprint branch laten aanmaken vanaf `main`.
 5. Daarna zet de PO de status op 🔵 In development. Vóór die start staat de sprint 📋 Gepland.
 
+Het sprintdoc en de index-rij mogen al als 📋 Gepland worden prepared als onderdeel van het sprintvoorstel (stap 3); de status 🔵 In development volgt pas ná goedkeuring van de user.
+
 ## 3. Hoe werkt de PO met de user tijdens de sprint (samenspraak)
 
 - **Alle communicatie met de user loopt via de PO.** Subagents stellen geen vragen rechtstreeks aan de user; zij leveren vragen/blokkers aan bij de PO. De PO vat samen, bundelt en communiceert — via `ask_user_question` (mag altijd). Antwoorden van de user worden door de PO teruggekoppeld aan de betrokken agent.
@@ -43,7 +45,7 @@ Een sprint start **pas ná expliciete instemming van de user**. De PO doet een v
 Volgorde per item: **Architect (goedgekeurd plan) → developer(s) → tester(s) → Reviewer → acceptance-check.**
 
 - Een item krijgt pas ✅ als `acceptance-check` op basis van tester/reviewer-bewijs **COMPLETE** oordeelt — nooit op de claim van de developer alleen.
-- Per item een feature branch vanaf de sprint branch (`sprint/sprint-X-<type>-<naam>`, zie `git-workflow`), merge via PR. Branching/merging gaat altijd via de git-agent in samenspraak met de PO.
+- Per item een feature branch vanaf de sprint branch (`sprint/sprint-X-<type>-<naam>`, zie `git-workflow`). Het mergen van de item-branch terug naar de sprint branch gaat altijd via de git-agent in samenspraak met de PO; de PR van de sprint branch naar `main` is aan de user.
 - De PO bewaakt de scope en evalueert tussenresultaten; bij problemen gaat het werk terug naar de juiste agent.
 
 ## 5. Wanneer eindigt een sprint — wanneer is deze afgerond?
@@ -52,7 +54,7 @@ Een sprint is **afgerond (✅ Complete)** wanneer aan álle voorwaarden is volda
 
 1. Elk item is ✅ Complete volgens `acceptance-check` (bewijs van tester én reviewer, niet de developer-claim);
 2. de documentatie consistent is (sprintdoc, sprint-index, backlog bijgewerkt);
-3. de sprint branch via PR is gemerged naar `main` én de Reviewer PASS heeft gegeven;
+3. de sprint branch via PR is gemerged naar `main` (PR-mergen is de user's job) én de Reviewer STATUS `APPROVED` heeft gegeven (`APPROVED_WITH_CONDITIONS` telt alleen als alle conditions zijn opgelost);
 4. de PO een **sprint-samenvatting** aan de user presenteert (wat levert de sprint op, bewijs per item, evt. `release-notes`) en de user de afsluiting **expliciet bevestigt**.
 
 Pas ná die bevestiging zet de PO de status op ✅ Complete. Een sprint is dus nóóit automatisch klaar: zonder user-bevestiging blijft hij 🔵.
