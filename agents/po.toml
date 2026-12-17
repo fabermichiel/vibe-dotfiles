@@ -26,3 +26,46 @@ permission = "ask"
 
 [tools.web_fetch]
 permission = "ask"
+
+# Git: de PO mag zelf alleen read-only git-inspectie + git add/commit.
+# Branching/merging/push gaan via de git-agent in samenspraak met de PO
+# (zie prompts/po.md). Zelfde denylist als de andere subagent-profielen.
+[tools.bash]
+denylist = [
+    "git branch",
+    "git checkout",
+    "git switch",
+    "git merge",
+    "git stash",
+    "git fetch",
+    "git pull",
+    "git remote",
+    "git tag",
+    "git worktree",
+    "git submodule",
+    "git reset",
+    "git revert",
+    "git cherry-pick",
+    "git clean",
+    "git clone",
+    "git init",
+    "git config",
+    "git am",
+    "git apply",
+    "git mv",
+    "git rm",
+    "git bisect",
+    "git notes",
+    "git replace",
+    "git gc",
+    "git update-ref",
+    "git symbolic-ref",
+    "git restore",
+    "git maintenance",
+    "git sparse-checkout",
+    "git rerere",
+    "git pack-refs",
+    "git push",
+    "git rebase",
+    "git commit --amend",
+]
