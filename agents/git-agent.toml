@@ -1,0 +1,77 @@
+agent_type = "subagent"
+
+display_name = "Git Agent"
+
+description = "Git specialist subagent. May run almost any local git command that is read-only or undoable via reflog/stash/index/refs/config. Never pushes and never rewrites history. Push and PRs stay with the user."
+
+system_prompt_id = "git-agent"
+
+enabled_tools = [
+    "read_file",
+    "write_file",
+    "edit",
+    "bash",
+    "todo",
+    "ask_user_question",
+    "skill"
+]
+
+# Hard safety net on top of the session rules: these commands are always denied,
+# even if the session would allow them. Everything else git offers is allowed
+# as long as it is read-only or undoable (see prompts/git-agent.md).
+[tools.bash]
+permission = "ask"
+denylist = [
+    # --- never publish to a remote (push in any form) ---
+    "git push",
+    "git send-pack",
+    "git receive-pack",
+    "git send-email",
+    "git imap-send",
+    "git svn dcommit",
+    "git p4 submit",
+    "git daemon",
+    "git http-backend",
+    "git cvsserver",
+    "git upload-archive",
+    # --- never rewrite history ---
+    "git rebase",
+    "git svn rebase",
+    "git pull --rebase",
+    "git commit --amend",
+    "git filter-branch",
+    "git filter-repo",
+    "git replay",
+    # --- never irreversibly destroy uncommitted work ---
+    "git reset --hard",
+    "git clean -f",
+    "git clean -fd",
+    "git clean -fx",
+    "git clean -df",
+    "git clean --force",
+    "git checkout --",
+    "git checkout -p",
+    "git restore --worktree",
+    "git stash drop",
+    "git stash clear",
+    "git worktree remove --force",
+    "git checkout-index -f",
+    "git read-tree -u",
+    "git read-tree --reset",
+    # --- never destroy objects / the reflog (the undo mechanism) ---
+    "git prune",
+    "git gc --prune=now",
+    "git repack -Ad",
+    "git reflog expire",
+    "git reflog delete",
+    # --- no interactive/GUI/server frontends ---
+    "git gui",
+    "git gitk",
+    "git citool",
+    "git instaweb",
+    "git gitweb",
+    "git mergetool",
+    "git difftool",
+    "git add -p",
+    "git add -i",
+]
