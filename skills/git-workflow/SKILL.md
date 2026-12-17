@@ -66,4 +66,4 @@ Co-Authored-By: Mistral Vibe <vibe@mistral.ai>
 ## Zie ook
 
 - `AGENTS.md` en projectdocs — project-specifieke afspraken (gaan voor)
-- `sprint-create` — sprint aanmaken (branch-namen horen in de sprintdoc)
+- `sprint` — volledige sprint-levenscyclus (branch-namen horen in de sprintdoc)

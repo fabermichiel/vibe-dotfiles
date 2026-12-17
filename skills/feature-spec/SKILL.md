@@ -61,6 +61,6 @@ STATUS:
 
 ## Zie ook
 
-- `sprint-create` — items bundelen tot een sprint
+- `sprint` — items bundelen tot een sprint en de sprint draaien/afsluiten
 - `test-plan` — acceptance criteria vertalen naar testcases
 - `acceptance-check` — verdict op basis van de criteria

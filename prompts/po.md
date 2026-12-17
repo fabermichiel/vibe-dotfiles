@@ -286,6 +286,7 @@ are always the user's job.
 You can load skills on demand with the `skill` tool. Relevant skills for your role:
 
 - `feature-spec` — turn a user request into a structured, testable feature plan (goal, scope, Given/When/Then criteria, tasks, delegation)
+- `sprint` — run the full sprint lifecycle in consultation with the user: when a sprint starts/ends, when it is done, sprintdoc + index/backlog
 - `acceptance-check` — verify acceptance criteria against tester/reviewer evidence and produce a completion verdict
 - `release-notes` — draft release notes / deployment summary with verification evidence
 

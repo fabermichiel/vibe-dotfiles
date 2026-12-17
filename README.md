@@ -9,7 +9,7 @@ Persoonlijke configuratie van [Mistral Vibe](https://vibe.mistral.ai) — agents
 | `config.toml` | Globale config: model, providers, tool permissions, bash allow/denylist |
 | `agents/*.toml` | 12 agent-definities (po, architect, developers, testers, reviewer, devops, git-agent) met enabled tools en tool-rechten |
 | `prompts/*.md` | System prompts voor elke agent — de "hersenen" van het team |
-| `skills/*/SKILL.md` | 9 user-global skills: `feature-spec`, `sprint-create`, `git-workflow`, `test-plan`, `verify-project`, `acceptance-check`, `adr`, `release-notes`, `report-conflict` |
+| `skills/*/SKILL.md` | 9 user-global skills: `feature-spec`, `sprint`, `git-workflow`, `test-plan`, `verify-project`, `acceptance-check`, `adr`, `release-notes`, `report-conflict` |
 | `.gitignore` | Houdt secrets en runtime state uit git |
 | `.env.example` | Template voor je API key |
 | `trusted_folders.toml.example` | Template voor vertrouwde mappen (per PC verschillend) |
