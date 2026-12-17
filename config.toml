@@ -268,6 +268,8 @@ denylist = [
     "git difftool",
     "git add -p",
     "git add -i",
+    "git add -f",
+    "git add --force",
     "rm -rf",
     "rm -fr",
     "kubectl delete",

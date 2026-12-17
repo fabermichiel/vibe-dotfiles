@@ -48,6 +48,7 @@ denylist = [
     "git clean -fd",
     "git clean -fx",
     "git clean -df",
+    "git clean -xd",
     "git clean --force",
     "git checkout --",
     "git checkout -p",

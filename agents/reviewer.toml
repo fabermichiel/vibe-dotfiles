@@ -98,4 +98,7 @@ denylist = [
     "nice",
     "nohup",
     "stdbuf",
+    "git archive",
+    "git bundle",
+    "git format-patch",
 ]
