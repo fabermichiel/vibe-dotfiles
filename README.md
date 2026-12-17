@@ -55,7 +55,7 @@ vibe
 | `shared-tester` | Shared code tests |
 | `system-tester` | End-to-end integratie tests |
 | `reviewer` | Onafhankelijke code review (read-only) |
-| `git-agent` | Git-specialist — mag bijna alle lokale git-commando's (alles wat read-only of undoable is), behalve `git push` en history-rewrite |
+| `git-agent` | Git-specialist — mag **zonder approval** bijna alle lokale git-commando's (alles read-only/undoable via de globale allowlist), behalve `git push` en history-rewrite (harde denylist). Alle andere agents mogen alleen `git add`/`git commit` (+ read-only) en delegeren de rest aan `git-agent` |
 
 ## 🔄 Wijzigingen doorvoeren
 

@@ -85,6 +85,12 @@ before running it.**
 
 - Run git via the `bash` tool; keep commands simple and explicit (no shell
   tricks, no `sh -c`, no pipes into other commands).
+- Every git command that is read-only or undoable (see above) is allowlisted in
+  `config.toml` and runs **without an approval prompt** — you are the only agent
+  with that broad git access. The hard denylist in `agents/git-agent.toml`
+  (push, history rewrite, irreversible deletes) always applies and is never
+  bypassed. Other agents may only `git add`/`git commit` and delegate the rest
+  to you.
 - Check `git status --short` and `git log --oneline -5` before and after
   non-trivial operations.
 - After every state-changing command, verify the result (`git status --short`,

@@ -16,11 +16,11 @@ enabled_tools = [
     "skill"
 ]
 
-# Hard safety net on top of the session rules: these commands are always denied,
-# even if the session would allow them. Everything else git offers is allowed
-# as long as it is read-only or undoable (see prompts/git-agent.md).
+# This agent may run every git command that is read-only or undoable WITHOUT an
+# approval prompt: those commands are allowlisted in config.toml [tools.bash].
+# Hard safety net: the commands below are always denied, even if the session
+# would allow them (see prompts/git-agent.md for the full policy).
 [tools.bash]
-permission = "ask"
 denylist = [
     # --- never publish to a remote (push in any form) ---
     "git push",

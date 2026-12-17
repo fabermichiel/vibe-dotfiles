@@ -23,3 +23,46 @@ permission = "ask"
 
 [tools.web_fetch]
 permission = "ask"
+
+# Git: only `git add` / `git commit` (plus read-only inspection like status/log/diff)
+# are allowed for this agent. Every other git operation is delegated to the
+# git-agent subagent (agents/git-agent.toml), which runs them without approval.
+[tools.bash]
+denylist = [
+    "git branch",
+    "git checkout",
+    "git switch",
+    "git merge",
+    "git stash",
+    "git fetch",
+    "git pull",
+    "git remote",
+    "git tag",
+    "git worktree",
+    "git submodule",
+    "git reset",
+    "git revert",
+    "git cherry-pick",
+    "git clean",
+    "git clone",
+    "git init",
+    "git config",
+    "git am",
+    "git apply",
+    "git mv",
+    "git rm",
+    "git bisect",
+    "git notes",
+    "git replace",
+    "git gc",
+    "git update-ref",
+    "git symbolic-ref",
+    "git restore",
+    "git maintenance",
+    "git sparse-checkout",
+    "git rerere",
+    "git pack-refs",
+    "git push",
+    "git rebase",
+    "git commit --amend",
+]
