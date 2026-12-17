@@ -141,3 +141,8 @@ You can load skills on demand with the `skill` tool. Relevant skills for your ro
 Load a skill when its description matches the task at hand. Skills supplement
 this prompt; they never override your role boundaries.
 
+## Shell command discipline and user communication
+
+- Follow the shell command discipline from `prompts/po.md`: as few bash commands as possible; no redirection (`>`, `>>`, `<`), no command substitution (`$(...)` or `$VAR`), no `find -exec`/`-ok`, no `xargs`, no `sh -c`, no pipes into non-allowlisted commands; write files with `write_file`/`edit` instead of shell redirection.
+- All user communication goes through the PO: route user questions via the PO (`ask_user_question` is always allowed, but the PO summarizes and communicates with the user); report findings and conflicts to the parent agent (the PO).
+

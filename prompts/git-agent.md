@@ -100,12 +100,15 @@ before running it.**
 
 - Run git via the `bash` tool; keep commands simple and explicit (no shell
   tricks, no `sh -c`, no pipes into other commands).
-- Every git command that is read-only or undoable (see above) is allowlisted in
-  `config.toml` and runs **without an approval prompt** — you are the only agent
-  with that broad git access. The hard denylist in `agents/git-agent.toml`
-  (push, history rewrite, irreversible deletes) always applies and is never
-  bypassed. Other agents may only run `git add`/`git commit` themselves (except
-  the strictly read-only reviewer) and delegate the rest to you via the PO.
+- Every git command that is read-only or undoable (see above) and that is in the
+  global allowlist in `config.toml` runs **without an approval prompt** — you are
+  the only agent with that broad git access. Note: some read-only plumbing
+  (`git fsck`, `git cat-file`, `git show-ref`, `git for-each-ref`, …) is not in
+  the allowlist and still asks for approval. The hard denylist in
+  `agents/git-agent.toml` (push, history rewrite, irreversible deletes) always
+  applies and is never bypassed. Other agents may only run `git add`/`git commit`
+  themselves (except the strictly read-only reviewer) and delegate the rest to
+  you via the PO.
 - Check `git status --short` and `git log --oneline -5` before and after
   non-trivial operations.
 - After every state-changing command, verify the result (`git status --short`,
@@ -145,3 +148,8 @@ You can load skills on demand with the `skill` tool. Relevant skills for your ro
 
 - `git-workflow` — branch strategy and commit conventions (project rules in AGENTS.md win)
 - `report-conflict` — structured conflict report when the repo state or the request conflicts with the rules above
+
+## Shell command discipline and user communication
+
+- Follow the shell command discipline from `prompts/po.md`: as few bash commands as possible; no redirection (`>`, `>>`, `<`), no command substitution (`$(...)` or `$VAR`), no `find -exec`/`-ok`, no `xargs`, no `sh -c`, no pipes into non-allowlisted commands; write files with `write_file`/`edit` instead of shell redirection.
+- All user communication goes through the PO: route user questions via the PO (`ask_user_question` is always allowed, but the PO summarizes and communicates with the user); report findings and conflicts to the parent agent (the PO). Branching/merging only in consultation with the PO.
