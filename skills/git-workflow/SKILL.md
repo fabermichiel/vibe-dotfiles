@@ -12,7 +12,7 @@ description: Load when git branch decisions, branch creation, or commit conventi
 
 ## Universele agent-regels (gelden in elk Vibe-project)
 
-- **Nooit** `git push`, `git pull`, `git merge`, `git rebase`, `git cherry-pick`, `git reset --hard` of andere destructieve/history-herschrijvende git-acties — alleen de user doet git-netwerk-acties en PRs
+- **Nooit** `git push`, `git pull`, `git merge`, `git rebase`, `git cherry-pick`, `git reset --hard` of andere destructieve/history-herschrijvende git-acties — alleen de user doet git-netwerk-acties en PRs. Uitzondering: de `git-agent` mag lokale undoable git (incl. `fetch`/`pull`/`merge` zonder `--rebase`) **alleen in samenspraak met de PO** — zie de team-afspraak hieronder
 - **Nooit direct committen op de default branch** (`main`/`master`) — al het werk gaat op een branch; merges naar de default branch gaan via PR door de user
 - Branching en merging gaan via de `git-agent` (zie team-afspraak hieronder); agents maken zelf geen branches aan
 - Nooit secrets/API-keys committen
@@ -38,14 +38,14 @@ main                                          # niveau 0 — protected, alleen v
     └── sprint/sprint-X-<type>-<naam>         # niveau 2 — item branch, vanaf de sprint branch
 ```
 
-- **Sprint branch** `sprint/sprint-X`: vanaf `main` bij sprint-start
+- **Sprint branch** `sprint/sprint-X`: vanaf `main` bij sprint-start (aanmaak via de `git-agent`, in samenspraak met de PO)
 - **Item branch** `sprint/sprint-X-<type>-<naam>`: altijd vanaf de **sprint branch**, nooit direct vanaf `main`. `type` = `feat` | `fix` | `docs` | `misc` | `refactor`; `<naam>` = korte Engelstalige slug met koppeltekens (bijv. `sprint/sprint-6-feat-gedeelde-maandselector`). Let op: **koppelteken, géén slash** (`sprint/sprint-6/feat-...` is fout)
 - **Buiten een sprint**: `misc/<naam>` (documentatie/housekeeping) of `hotfix/<naam>` (kleine fix, fast-track PR naar main), beide vanaf `main`
 - Nooit `git push --force` op `main` of gedeelde sprint branches
 
 ## Default workflow binnen een sprint
 
-1. Sprint branch `sprint/sprint-X` aanmaken vanaf `main` (bij sprint-start)
+1. Sprint branch `sprint/sprint-X` aanmaken vanaf `main` (bij sprint-start; de PO delegeert de aanmaak aan de `git-agent`, in samenspraak met de PO)
 2. Per item: item-branch `sprint/sprint-X-<type>-<naam>` vanaf de sprint branch
 3. Werk + commits op de item-branch
 4. Merge item-branch → sprint branch (via PR bij groene CI)

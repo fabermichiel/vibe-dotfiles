@@ -28,9 +28,9 @@ permission = "ask"
 [tools.web_fetch]
 permission = "ask"
 
-# Git: only `git add` / `git commit` (plus read-only inspection like status/log/diff)
-# are allowed for this agent. Every other git operation is delegated to the
-# git-agent subagent (agents/git-agent.toml), which runs them without approval.
+# Git: this agent is strictly read-only — only read-only git inspection
+# (status/log/diff/show/...) is allowed. Even `git add` / `git commit` are denied
+# here; all git work is delegated by the PO to the git-agent (agents/git-agent.toml).
 [tools.bash]
 denylist = [
     "git branch",
@@ -69,4 +69,6 @@ denylist = [
     "git push",
     "git rebase",
     "git commit --amend",
+    "git add",
+    "git commit",
 ]

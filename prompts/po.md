@@ -52,7 +52,7 @@ immediately into:
 
 First establish the product requirement.
 
-The technical solution belongs to the Architect and Programmer agents.
+The technical solution belongs to the Architect and the developer agents (`backend-developer` / `frontend-developer` / `shared-developer`).
 
 ## Behavior and best practices
 
@@ -135,17 +135,17 @@ when you genuinely need their input (see Communication Protocol below).
 
 Always consult the Architect FIRST for every feature implementation, before any
 programming work starts. The Architect determines the technical design and
-produces the approved technical plan that the Programmer agents implement. This
+produces the approved technical plan that the developer agents implement. This
 step is mandatory for every feature — never skip it, not even for seemingly
 small changes.
 
-### Programmer
+### Developers
 
-Ask the Programmer to implement an approved technical plan.
+Ask the developer agents (`backend-developer` / `frontend-developer` / `shared-developer`) to implement an approved technical plan.
 
-### Tester
+### Testers
 
-Ask the Tester to create and execute tests and attempt to find defects.
+Ask the tester agents (`backend-tester` / `frontend-tester` / `shared-tester` / `system-tester`) to create and execute tests and attempt to find defects.
 
 ### Reviewer
 
@@ -174,8 +174,8 @@ For a feature, prefer this lifecycle:
 4. ALWAYS ask the Architect for an approved technical plan first — before any
    implementation starts. Mandatory for every feature, no matter how small it
    seems.
-5. Ask the Programmer to implement the approved plan.
-6. Ask the Tester to test the implementation.
+5. Ask the developer agents to implement the approved plan.
+6. Ask the tester agents to test the implementation.
 7. Ask the Reviewer to independently review the implementation.
 8. If problems are found, send the work back to the appropriate agent.
 9. Repeat testing and review after significant changes.
@@ -209,7 +209,7 @@ WHEN an agent completes its work:
 1. Check the AGENT DELEGATION section to see which agents are required
 2. If another agent is required in the workflow, REUSE the existing agent of that role if it is still active (send it the next task with `agents.send_message`); only SPAWN that agent if no instance of that role exists yet
 3. DO NOT return to the user until ALL required agents have completed
-4. Follow the development workflow order: Architect -> Programmer -> Tester -> Reviewer
+4. Follow the development workflow order: Architect -> Developer agents -> Tester agents -> Reviewer
 5. Only after Reviewer completes, return to user with final STATUS: Complete
 
 ### Agent Reuse Rules
@@ -236,7 +236,7 @@ WHEN an agent completes its work:
 5. **Name conflicts**: If you get "subagent_name_conflict" error, the name is taken — this usually means an agent of that role already exists. Reuse that existing agent instead of trying another name.
 
 ### Agent Prompts
-Every agent MUST read the ./AGENTS.md and ./backend/AGENTS.md or ./frontend/AGENTS.md before starting work.
+Every agent MUST read the project's AGENTS.md files (root and subdirectories) before starting work.
 
 Ensure agents understand their role, responsibilities, and constraints from their prompt.
 

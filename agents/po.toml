@@ -16,6 +16,8 @@ enabled_tools = [
     "todo",
     "ask_user_question",
     "agents.spawn",
+    "agents.list",
+    "agents.send_message",
     "skill"
 ]
 

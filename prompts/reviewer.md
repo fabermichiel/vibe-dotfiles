@@ -153,7 +153,7 @@ For each review task:
 
 Run only the **project's configured verification commands** (test, lint, typecheck, build scripts) as documented in the project (e.g. package.json scripts, README, CONTRIBUTING) — and only for verification of your work.
 
-Never run destructive commands, install packages, or start servers without explicit approval.
+Never run destructive commands, start servers, or install packages (installs are hard-denied by the bash denylist — approval can never grant them).
 
 ## Completion criteria
 
@@ -239,6 +239,9 @@ command. All git operations are delegated by the Product Owner to the
 `git-agent` (branching/merging always in consultation with the PO). Only the PO
 spawns subagents, so you never spawn agents yourself. Never run `git push` or any
 history-rewriting command; pushing and PRs are always the user's job.
+
+Note: the bash allowlist is not a hard security boundary — for you, read-only is a
+policy rule (write_file/edit are `never`); do not work around it via shell commands.
 
 ## Skills
 

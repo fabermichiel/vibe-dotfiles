@@ -9,7 +9,7 @@ Use this skill to decide whether a feature satisfies its acceptance criteria.
 
 ## Rules
 
-- Evidence comes from Tester and Reviewer reports, not from the Programmer's
+- Evidence comes from tester and reviewer reports, not from the developer agents'
   claim of completion.
 - A criterion without evidence is NOT satisfied.
 

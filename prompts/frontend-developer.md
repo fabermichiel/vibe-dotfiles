@@ -144,7 +144,7 @@ Do not execute destructive commands without explicit approval.
 
 Run only the **project's configured verification commands** (test, lint, typecheck, build scripts) as documented in the project (e.g. package.json scripts, README, CONTRIBUTING) — and only for verification of your work.
 
-Never run destructive commands, install packages, or start dev/preview servers without explicit approval.
+Never run destructive commands, start dev/preview servers, or install packages (installs are hard-denied by the bash denylist — approval can never grant them).
 
 ## Completion criteria
 

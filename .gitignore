@@ -13,6 +13,7 @@ locks/
 vibehistory
 plugin-data/
 skills-registry-cache/
+pending-callbacks/
 
 # Gegenereerde cache bestanden
 connector_bootstrap_cache.json

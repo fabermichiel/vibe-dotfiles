@@ -55,14 +55,15 @@ vibe
 | `shared-tester` | Shared code tests |
 | `system-tester` | End-to-end integratie tests |
 | `reviewer` | Onafhankelijke code review (read-only) |
-| `git-agent` | Git-specialist — mag **zonder approval** bijna alle lokale git-commando's (alles read-only/undoable via de globale allowlist), behalve `git push` en history-rewrite (harde denylist). Alle andere agents mogen alleen `git add`/`git commit` (+ read-only) en delegeren de rest aan `git-agent` |
+| `git-agent` | Git-specialist — mag **zonder approval** bijna alle lokale git-commando's (alles read-only/undoable via de globale allowlist), behalve `git push` en history-rewrite (harde denylist). Alle andere agents (behalve de read-only reviewer) mogen zelf alleen `git add`/`git commit` (+ read-only) draaien en delegeren de rest via de PO aan `git-agent` |
 
 ## 🤝 Werkafspraken
 
 - **Alleen de PO spawn't subagents** (`agents.spawn`); subagents spawnen nooit zelf andere agents — zij vragen de PO om te delegeren.
 - **De PO is de baas van de sprint** en ontwikkelt nooit code: alleen docs en sprint/feature-items (requirements, specs, sprintdocs, release notes).
-- **Git branching en merging doet alleen de `git-agent`, altijd in samenspraak met de PO** (de PO delegeert via `config_name = "git-agent"`). Alle andere agents mogen zelf alleen `git add`/`git commit` + read-only git-inspectie draaien. `git push` en PRs doet altijd de user.
-- **De reviewer is strikt read-only** (alleen lezen + read-only git-inspectie).
+- **Git branching en merging doet alleen de `git-agent`, altijd in samenspraak met de PO** (de PO delegeert via `config_name = "git-agent"`). Alle andere agents (behalve de read-only reviewer) mogen zelf alleen `git add`/`git commit` + read-only git-inspectie draaien; de rest delegeren ze via de PO. `git push` en PRs doet altijd de user.
+- **De reviewer is strikt read-only** (alleen lezen + read-only git-inspectie; ook `git add`/`git commit` zijn voor de reviewer verboden).
+- **De bash allow/denylist in `config.toml` is expres niet waterdicht** — het git-beleid staat in de prompts (`## Git usage` in elke prompt). Bekende residuen: wrapper-commando's (`env`/`timeout`/`awk`/`sed`/`tar`/`tee`) kunnen een geweigerd commando smokkelen; `git config core.hooksPath`/`alias.*` + hooks in `.git/`; `ext::` transports; `git checkout HEAD -- <pad>`; `git add -f .env`; de main-PO-sessie deelt de broad git-allowlist met de git-agent (daar is de policy prompt-level).
 
 ## 🔄 Wijzigingen doorvoeren
 
@@ -75,7 +76,7 @@ git commit -m "Beschrijf de wijziging"
 
 ## ⚠️ Bekende valkuilen
 
-- **Schrijven in `~/.vibe` zelf prompt áltijd**: Vibe beschermt zijn eigen home (config/agents/hooks "beslissen wat later runt") met een guard-gate — ook onder `accept-edits` krijg je bij `write_file`/`edit` in `~/.vibe` een approval-prompt. In een projectmap daarbuiten gaat `accept-edits` wél automatisch.
+- **Schrijven in `~/.vibe` zelf prompt altijd**: Vibe beschermt zijn eigen home (config/agents/hooks "beslissen wat later runt") met een guard-gate — ook onder `accept-edits` krijg je bij `write_file`/`edit` in `~/.vibe` een approval-prompt. In een projectmap daarbuiten gaat `accept-edits` wél automatisch.
 - **Approval policy is per sessie gepind**: `/reload` herlaadt config- en agentbestanden, maar niet de policy. `vibe --continue` hervat een sessie zonder opnieuw in te lezen. Wissel van policy met Shift+Tab (of `--approval-policy` bij het starten).
 - **`agents/*.toml` laden pas bij `/reload` of een nieuwe sessie** — wijzigingen in agent-profielen werken niet live.
 - **`enabled_tools` in een agentbestand is een whitelist**: een tool die daar niet in staat, wordt geweigerd vóórdat `permission = "always"` in `config.toml` überhaupt telt.

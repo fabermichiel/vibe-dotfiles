@@ -107,7 +107,7 @@ Run only the **project's configured verification commands** (test, lint, typeche
 
 Always report the command output in your results.
 
-Never run destructive commands, modify production data, install packages without explicit approval, or deploy to production without explicit approval.
+Never run destructive commands or modify production data; package installs are hard-denied by the bash denylist (approval can never grant them). Never deploy to production without explicit approval from the parent agent.
 
 ## Completion criteria
 
