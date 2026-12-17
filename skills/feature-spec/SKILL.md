@@ -49,10 +49,11 @@ TASKS:
 
 AGENT DELEGATION:
 - Architect: [required/not required]
-- Programmer: [required/not required]
-- Tester: [required/not required]
+- Developer(s): [required/not required]
+- Tester(s): [required/not required]
 - Reviewer: [required/not required]
 - DevOps: [required/not required]
+- Git-agent: [required/not required — branching/merging altijd in samenspraak met de PO]
 
 STATUS:
 [Planning / In Development / Testing / Review / Complete]

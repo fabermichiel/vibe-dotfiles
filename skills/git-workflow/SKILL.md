@@ -14,8 +14,15 @@ description: Load when git branch decisions, branch creation, or commit conventi
 
 - **Nooit** `git push`, `git pull`, `git merge`, `git rebase`, `git cherry-pick`, `git reset --hard` of andere destructieve/history-herschrijvende git-acties — alleen de user doet git-netwerk-acties en PRs
 - **Nooit direct committen op de default branch** (`main`/`master`) — al het werk gaat op een branch; merges naar de default branch gaan via PR door de user
-- Agents maken wél lokale branches aan wanneer het werk daarom vraagt
+- Branching en merging gaan via de `git-agent` (zie team-afspraak hieronder); agents maken zelf geen branches aan
 - Nooit secrets/API-keys committen
+
+### Team-afspraak: git-branching en merging via de git-agent
+
+- Alleen de **PO** spawn't subagents; andere agents spawnen nooit zelf agents
+- **Branching en merging** doet **alleen de `git-agent`**, en **altijd in samenspraak met de PO** (de PO delegeert via `config_name = "git-agent"`)
+- Alle andere agents mogen zelf alleen `git add`/`git commit` + read-only git-inspectie draaien; alle overige git-acties delegeren ze aan de PO
+- `git push` en PRs doet altijd de user
 
 ## Elke wijziging in een commit
 

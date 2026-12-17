@@ -57,6 +57,13 @@ vibe
 | `reviewer` | Onafhankelijke code review (read-only) |
 | `git-agent` | Git-specialist — mag **zonder approval** bijna alle lokale git-commando's (alles read-only/undoable via de globale allowlist), behalve `git push` en history-rewrite (harde denylist). Alle andere agents mogen alleen `git add`/`git commit` (+ read-only) en delegeren de rest aan `git-agent` |
 
+## 🤝 Werkafspraken
+
+- **Alleen de PO spawn't subagents** (`agents.spawn`); subagents spawnen nooit zelf andere agents — zij vragen de PO om te delegeren.
+- **De PO is de baas van de sprint** en ontwikkelt nooit code: alleen docs en sprint/feature-items (requirements, specs, sprintdocs, release notes).
+- **Git branching en merging doet alleen de `git-agent`, altijd in samenspraak met de PO** (de PO delegeert via `config_name = "git-agent"`). Alle andere agents mogen zelf alleen `git add`/`git commit` + read-only git-inspectie draaien. `git push` en PRs doet altijd de user.
+- **De reviewer is strikt read-only** (alleen lezen + read-only git-inspectie).
+
 ## 🔄 Wijzigingen doorvoeren
 
 ```bash

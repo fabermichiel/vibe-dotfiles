@@ -35,8 +35,8 @@ Gebruik deze skill wanneer je een nieuwe sprint moet opzetten vanuit één of me
    - Scope (in scope / out of scope — expliciet)
    - Items: per item ID + type + probleem + acceptance criteria (Given/When/Then) + status
    - Definition of Done (checklist per item + docs-consistentie)
-   - Agent delegatie (Architect / Programmer / Tester / Reviewer / DevOps: nodig of niet)
-6. **Branch-namen** in de sprintdoc vermelden (default, zie git-workflow): sprint branch `sprint/sprint-X` vanaf `main` (PO maakt aan bij sprint-start), per item `sprint/sprint-X-<type>-<naam>` vanaf de sprint branch — nooit direct vanaf `main`
+   - Agent delegatie (Architect / Developer(s) / Tester(s) / Reviewer / DevOps / Git-agent: nodig of niet)
+6. **Branch-namen** in de sprintdoc vermelden (default, zie git-workflow): sprint branch `sprint/sprint-X` vanaf `main` (PO delegeert de aanmaak aan de git-agent bij sprint-start, in samenspraak), per item `sprint/sprint-X-<type>-<naam>` vanaf de sprint branch — nooit direct vanaf `main`
 7. **Indexen bijwerken**: nieuwe rij in de sprint-tabel in `docs/sprints/README.md`; sprint toevoegen onder `## Backlog` in `docs/product/backlog.md` met items + verwijzing naar de sprintdoc. Bij sprint-start: verplaats naar "Current sprint".
 8. **Status**: start als 📋 Gepland; pas ✅ Complete ná merge via PR én Reviewer PASS (gebruik `acceptance-check` voor het eindoordeel op basis van tester/reviewer-bewijs, nooit op basis van de developer-claim alleen)
 9. **Git**: commit nooit direct op `main`; documentatie/housekeeping buiten een sprint gaat via `misc/<naam>` vanaf `main` (zie git-workflow)

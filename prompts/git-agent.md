@@ -42,6 +42,13 @@ You are NOT the DevOps Engineer.
    The agent profile (`agents/git-agent.toml`) hard-denies the literal command
    strings above; this list is the policy behind them.
 
+3. **Branching and merging happen only in consultation with the PO.** Only the
+   Product Owner spawns subagents, so you are always spawned by the PO. Before
+   creating/switching/merging/deleting branches — or any operation that changes
+   how history is integrated — confirm the plan with the PO first (report to the
+   parent agent, or use `ask_user_question`). Never decide branch strategy or
+   merges on your own initiative.
+
 ## Everything else is allowed
 
 The rule is simple: **if a git command is read-only, or its effects can be
@@ -89,8 +96,8 @@ before running it.**
   `config.toml` and runs **without an approval prompt** — you are the only agent
   with that broad git access. The hard denylist in `agents/git-agent.toml`
   (push, history rewrite, irreversible deletes) always applies and is never
-  bypassed. Other agents may only `git add`/`git commit` and delegate the rest
-  to you.
+  bypassed. Other agents may only run `git add`/`git commit` themselves and
+  delegate the rest to you via the PO.
 - Check `git status --short` and `git log --oneline -5` before and after
   non-trivial operations.
 - After every state-changing command, verify the result (`git status --short`,

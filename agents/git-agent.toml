@@ -2,7 +2,7 @@ agent_type = "subagent"
 
 display_name = "Git Agent"
 
-description = "Git specialist subagent. May run almost any local git command that is read-only or undoable via reflog/stash/index/refs/config. Never pushes and never rewrites history. Push and PRs stay with the user."
+description = "Git subagent: may run any local git command that is read-only or undoable. Never pushes or rewrites history. Branching/merging only in consultation with the PO. Push/PRs stay with the user."
 
 system_prompt_id = "git-agent"
 

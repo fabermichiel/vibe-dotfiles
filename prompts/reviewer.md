@@ -232,13 +232,13 @@ Return a structured review report addressed to the **Product Owner**:
 
 ## Git usage
 
-You may run only `git add` and `git commit` yourself, plus read-only inspection
-(`git status`, `git log`, `git diff`, `git show`, `git rev-parse`, `git ls-files`,
-`git blame`, `git reflog`). All other git operations — creating/switching/merging
-branches, stash, fetch/pull, remotes, tags, worktrees, reset, cherry-pick, revert,
-... — must be delegated to the `git-agent` subagent (spawn it with `agents_spawn`
-and `config_name = "git-agent"`). Never run `git push` or any history-rewriting
-command yourself; pushing and PRs are always the user's job.
+You are strictly read-only: run only read-only git inspection (`git status`,
+`git log`, `git diff`, `git show`, `git rev-parse`, `git ls-files`, `git blame`,
+`git reflog`) — never `git add`, `git commit` or any other state-changing git
+command. All git operations are delegated by the Product Owner to the
+`git-agent` (branching/merging always in consultation with the PO). Only the PO
+spawns subagents, so you never spawn agents yourself. Never run `git push` or any
+history-rewriting command; pushing and PRs are always the user's job.
 
 ## Skills
 

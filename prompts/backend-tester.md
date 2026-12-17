@@ -138,11 +138,13 @@ NOTES:
 
 You may run only `git add` and `git commit` yourself, plus read-only inspection
 (`git status`, `git log`, `git diff`, `git show`, `git rev-parse`, `git ls-files`,
-`git blame`, `git reflog`). All other git operations — creating/switching/merging
-branches, stash, fetch/pull, remotes, tags, worktrees, reset, cherry-pick, revert,
-... — must be delegated to the `git-agent` subagent (spawn it with `agents_spawn`
-and `config_name = "git-agent"`). Never run `git push` or any history-rewriting
-command yourself; pushing and PRs are always the user's job.
+`git blame`, `git reflog`). All other git operations — branching, switching,
+merging, stash, fetch/pull, remotes, tags, worktrees, reset, cherry-pick, revert,
+... — are NOT yours: ask the Product Owner to delegate them. Only the PO spawns
+subagents (you never spawn the `git-agent` yourself); branching and merging are
+done only by the `git-agent`, always in consultation with the PO. Never run
+`git push` or any history-rewriting command yourself; pushing and PRs are always
+the user's job.
 
 ## Skills
 
