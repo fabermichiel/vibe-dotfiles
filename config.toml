@@ -240,6 +240,14 @@ denylist = [
     "xargs",
     "python",
     "python3",
+    "perl",
+    "ruby",
+    "node -e",
+    "node --eval",
+    "node -p",
+    "node --print",
+    "node -i",
+    "node --interactive",
 ]
 max_output_bytes = 16000
 denylist_standalone = [
@@ -266,6 +274,7 @@ denylist_standalone = [
     "emacs",
     "nano",
     "su",
+    "node",
 ]
 allowlist_extra = [
     "awk",
@@ -331,6 +340,7 @@ allowlist_extra = [
     "npm run fix",
     "npm run test",
     "npm test",
+    "node",
     "printf",
     "ps",
     "realpath",
