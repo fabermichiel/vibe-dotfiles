@@ -95,5 +95,5 @@ Scaffold dan de defaults: `docs/sprints/` (met `README.md` index), `docs/product
 
 - `feature-spec` — per item structureren vóór plaatsing in een sprint
 - `acceptance-check` — item/sprint pas Complete verklaren op basis van bewijs
-- `git-workflow` — branch-naamgeving en commit-conventies
+- `git-workflow` — verplicht bij elke git-operatie verder dan read-only inspectie en git add/commit: safety policy, consultatieregel, branch-naamgeving en commit-conventies (incl. Mistral Vibe-trailer)
 - `release-notes` — sprint-samenvatting / release notes bij afsluiting

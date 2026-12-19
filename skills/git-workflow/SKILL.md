@@ -26,7 +26,7 @@ Nooit history herschrijven en nooit onomkeerbaar data vernietigen. Verboden:
 - git prune, git gc --prune=now, git repack -Ad
 - git reflog expire, git reflog delete (de reflog is het undo-mechanisme)
 - git checkout-index -f, git read-tree -u, git read-tree --reset
-- Interactieve/GUI-frontends: git gui, git gitk, git citool, git instaweb, git mergetool, git difftool, git add -p, git add -i
+- Interactieve/GUI-frontends: git gui, git gitk, git citool, git instaweb, git gitweb, git mergetool, git difftool, git add -p, git add -i
 - Nooit core.hooksPath, core.fsmonitor, core.pager, filter.* of alias.* zetten via git config; nooit handmatig in .git/ schrijven — hooks en filters zijn code.
 
 Wél toegestaan: alles wat read-only is, of waarvan de effecten omkeerbaar zijn via reflog, stash, index, refs of config — bijv. git log/diff/show/status/blame, git branch (create/-d/-m), git switch/git checkout <branch>, git merge (incl. --abort), git cherry-pick/git revert (incl. --abort), git reset --soft/--mixed, git restore --staged, git stash push/pop/apply/list/show, git tag (create/-d), git worktree add/list/remove, git fetch, git pull (zonder --rebase), git remote (add/remove/set-url), git init, git clone, git submodule (lokale operaties), git bisect (start/reset/run), git notes, git replace (incl. -d), git archive, git bundle, git format-patch, git pack-refs, git am, git sparse-checkout, git rerere, git gc (default prune window), git maintenance (default tasks), en niet-destructieve plumbing.
@@ -35,9 +35,11 @@ Nooit secrets of API-keys committen.
 
 De globale denylist in config.toml handhaaft de harde regels technisch voor alle agents; deze sectie is het beleid erachter. Twijfel je of een operatie omkeerbaar is? Vraag het eerst via ask_user_question voordat je hem uitvoert.
 
+Werkwijze: controleer git status --short en git log --oneline -5 vóór en na elke state-changing operatie en rapporteer het resultaat. Vereist een gevraagde operatie een verboden commando? Rapporteer het conflict dan en stel een toegestaan alternatief voor (bijv. merge in plaats van rebase).
+
 ## 2. Wie mag wat (rollen en consultatieregel)
 
-- PO: mag zelf lokale, omkeerbare git-operaties uitvoeren volgens deze skill — branches aanmaken/switchen, stash, fetch, en het mergen van item-branches naar de sprint-branch binnen een sprint. Daarnaast git add/git commit en read-only inspectie. Branch-strategie-beslissingen buiten de default in sectie 4: in overleg met de user.
+- PO: mag zelf lokale, omkeerbare git-operaties uitvoeren volgens deze skill — branches aanmaken/switchen, stash, fetch, en het mergen van item-branches naar de sprint-branch binnen een sprint. Daarnaast git add/git commit en read-only inspectie. Branch-strategie-beslissingen buiten de default in sectie 4: in overleg met de user. Deze opsomming is niet limitatief; de regel is: alles wat lokaal en omkeerbaar is volgens sectie 1, met als harde grens dat mergen richting main/Acceptatie/Productie en pushen altijd het werk van de user is (via PR).
 - Overige agents (developers, testers, devops, architect): alleen git add/git commit plus read-only inspectie; hun agent-profiel (toml-denylist) handhaaft dit technisch. Al het overige git-werk vragen ze aan de PO.
 - Reviewer: strikt read-only git (ook geen git add/git commit).
 - Merging richting main / Acceptatie / Productie (DTAP/OTAP): het mergen van de sprint-branch naar main is altijd de user, via PR — nooit door een agent. Hetzelfde geldt voor elke promotie richting Acceptatie/Productie. Push en PRs zijn altijd de user's job.

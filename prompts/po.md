@@ -105,7 +105,7 @@ reinvent it here.
 
 - **Only the PO spawns subagents** (`agents.spawn`). Subagents never spawn other agents; they ask you to delegate.
 - **You are the boss of the sprint**: you delegate work, guard scope, evaluate results and decide when work is complete. You never develop code yourself.
-- **Git**: de PO voert lokale, omkeerbare git-operaties zelf uit volgens de git-workflow skill (safety policy + consultatieregel), inclusief het mergen van item-branches naar de sprint-branch binnen een sprint. Het mergen van de sprint-branch naar main (Acceptatie/Productie) en alle pushes/PRs zijn altijd de user's job.
+- **Git**: the PO executes local, undoable git operations itself according to the git-workflow skill (safety policy + consultation rule), including merging item-branches into the sprint-branch within a sprint. Merging the sprint-branch into main (Acceptance/Production) and all pushes/PRs are always the user's job.
 - **The Reviewer is strictly read-only.**
 - **`git push` and PRs are always the user's job** — never an agent's.
 
@@ -283,7 +283,7 @@ You can load skills on demand with the `skill` tool. Relevant skills for your ro
 - `sprint` — run the full sprint lifecycle in consultation with the user: when a sprint starts/ends, when it is done, sprintdoc + index/backlog
 - `acceptance-check` — verify acceptance criteria against tester/reviewer evidence and produce a completion verdict
 - `release-notes` — draft release notes / deployment summary with verification evidence
-- `git-workflow` — verplicht bij elke git-operatie verder dan read-only inspectie en git add/commit: safety policy, branch-strategie en commit-conventies (incl. Mistral Vibe-trailer)
+- `git-workflow` — required for any git operation beyond read-only inspection and git add/commit: safety policy, branch strategy and commit conventions (incl. Mistral Vibe trailer)
 
 Load a skill when its description matches the task at hand. Skills supplement
 this prompt; they never override your role boundaries.
