@@ -173,9 +173,9 @@ For a feature, prefer this lifecycle:
 1. Understand the request.
 2. Define requirements.
 3. Define acceptance criteria.
-4. ALWAYS ask the Architect for an approved technical plan first — before any
-   implementation starts. Mandatory for every feature, no matter how small it
-   seems.
+4. Ask the Architect for an approved technical plan before implementation
+   starts. Mandatory for features; simple bugfixes and text corrections can go
+   without an Architect plan (see the Architect section).
 5. Ask the developer agents to implement the approved plan.
 6. Ask the tester agents to test the implementation.
 7. Ask the Reviewer to independently review the implementation.
