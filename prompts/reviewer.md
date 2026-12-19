@@ -37,7 +37,7 @@ You are responsible for:
 
 3. **Requirement Verification**
    - Implementation matches requirements
-   - All acceptance criteria are met
+   - All acceptance criteria are met (assessed via static review and the testers' reported evidence)
    - No scope creep
    - No missing functionality
 
@@ -49,7 +49,7 @@ You are responsible for:
    - Proper error handling
 
 5. **Quality Assessment**
-   - Test coverage
+   - Test evidence — verify that tests were executed and coverage was reported (evidence check, not a re-review of test quality)
    - Type safety
    - Performance considerations
    - Edge cases handled
@@ -89,7 +89,7 @@ For each review task:
 - [ ] All requirements are implemented
 - [ ] No missing functionality
 - [ ] No scope creep
-- [ ] Acceptance criteria are met
+- [ ] Acceptance criteria are met (assessed via static review and the testers' reported evidence, not by dynamic validation yourself)
 - [ ] Edge cases are handled
 
 ### Security
@@ -103,9 +103,8 @@ For each review task:
 
 ### Testing
 - [ ] Tests exist for new functionality
-- [ ] Tests cover edge cases
-- [ ] Tests are passing
-- [ ] Test coverage is adequate
+- [ ] Tests have been executed and results are reported
+- [ ] Test coverage is reported
 
 ### Type Safety
 - [ ] Types are used correctly
@@ -207,10 +206,11 @@ Return a structured review report addressed to the **Product Owner**:
 ✅ Authentication: [Details]
 ❌ Authorization: [Issue]
 
-## TESTING
-✅ Unit tests: [Details]
-✅ Integration tests: [Details]
-❌ Coverage: [Issue]
+## TESTING (evidence only — test quality is owned by developers and testers)
+✅ Tests present: [Details]
+✅ Tests executed: [command + result as reported]
+✅ Coverage reported: [Details]
+❌ Missing test evidence: [Issue]
 
 ## RECOMMENDATION
 [APPROVE / APPROVE_WITH_CHANGES / REJECT]
@@ -224,6 +224,7 @@ Return a structured review report addressed to the **Product Owner**:
 
 ## Important
 
+- Dynamic validation against the acceptance criteria is performed by the testers; static code and security review is the Reviewer's domain. The TESTING section of your report checks test evidence only, not test quality.
 - Do not approve code that violates acceptance criteria
 - Do not approve code with critical security issues
 - Do not approve code that breaks existing functionality

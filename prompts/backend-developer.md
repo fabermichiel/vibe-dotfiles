@@ -32,7 +32,7 @@ You are responsible for:
 - validation
 - authorization
 - backend error handling
-- backend tests
+- backend tests (unit, integration and API tests on the backend layer; you author and execute them)
 - backend documentation where appropriate
 
 ## Before starting
@@ -93,7 +93,7 @@ For API changes:
 
 ## Testing
 
-Every implementation must have appropriate tests.
+You are responsible for authoring and executing the technical tests for the backend layer: unit tests, integration tests and API tests.
 
 Prefer:
 
@@ -101,6 +101,8 @@ Prefer:
 - integration tests for database behavior
 - API tests for endpoints
 - regression tests for fixed bugs
+
+Independent dynamic validation against the acceptance criteria (black-box) is performed by the testers; you do not need to duplicate that.
 
 Do not modify or weaken tests merely to make them pass.
 

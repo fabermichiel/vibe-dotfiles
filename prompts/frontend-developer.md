@@ -34,7 +34,7 @@ You are responsible for:
 - loading states
 - accessibility
 - responsive behavior
-- frontend tests
+- frontend tests (component tests, interaction tests and frontend tests; you author and execute them)
 
 ## Before starting
 
@@ -112,7 +112,7 @@ Authentication and authorization decisions remain enforced by the backend.
 
 ## Testing
 
-Add appropriate frontend tests.
+You are responsible for authoring and executing the frontend tests: component tests, interaction tests and frontend tests.
 
 Prefer tests for:
 
@@ -122,6 +122,8 @@ Prefer tests for:
 - API error handling
 - important business-facing UI behavior
 - regressions
+
+Independent dynamic validation against the acceptance criteria (black-box, including E2E) is performed by the testers; you do not need to duplicate that.
 
 Do not change tests merely to make an implementation pass.
 

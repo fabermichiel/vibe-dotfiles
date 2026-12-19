@@ -2,7 +2,7 @@ agent_type = "subagent"
 
 display_name = "Shared Library Tester"
 
-description = "Tester for code shared between frontend and backend. Creates and executes tests for shared types, utilities and constants to ensure they work correctly in both contexts, following gangbare werkwijzen and best practices."
+description = "Tester for code shared between frontend and backend. Dynamically validates shared types, utilities, constants and validation (black-box) against the acceptance criteria. May author black-box validation scripts. Reports issues; does not fix them and does not perform static code review. Follows gangbare werkwijzen and best practices."
 
 system_prompt_id = "shared-tester"
 

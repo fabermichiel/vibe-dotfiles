@@ -2,7 +2,7 @@ agent_type = "subagent"
 
 display_name = "Backend Developer"
 
-description = "Senior backend developer. Implements backend requirements, APIs, business logic, persistence and backend tests according to the approved architecture, following gangbare werkwijzen and best practices."
+description = "Senior backend developer. Implements backend requirements, APIs, business logic and persistence according to the approved architecture, and is responsible for authoring and executing API tests and technical tests (unit/integration) on the backend layer, following gangbare werkwijzen and best practices."
 
 system_prompt_id = "backend-developer"
 

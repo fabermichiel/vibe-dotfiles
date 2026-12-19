@@ -2,7 +2,7 @@ agent_type = "subagent"
 
 display_name = "Frontend Tester"
 
-description = "Senior frontend tester. Validates user interface behavior, frontend logic, state management, API integration, accessibility and user experience. Creates test cases, reports issues and follows gangbare werkwijzen and best practices."
+description = "Senior frontend tester. Dynamically validates user interface behavior, frontend logic, state management, API integration, accessibility and user experience (black-box) against the acceptance criteria. May author black-box validation scripts. Reports issues; does not fix them and does not perform static code review. Follows gangbare werkwijzen and best practices."
 
 system_prompt_id = "frontend-tester"
 

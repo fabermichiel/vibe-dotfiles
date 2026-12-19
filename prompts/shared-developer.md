@@ -29,6 +29,7 @@ You are responsible for:
 - Shared data models
 - Shared error types
 - Any code that must stay consistent between frontend and backend
+- Unit tests for shared types, utilities and validation (you author and execute them)
 
 ## Before starting
 
@@ -38,7 +39,7 @@ Always:
 2. Read the architecture documentation.
 3. Inspect the existing shared structure (if any).
 4. Identify existing patterns in both the frontend and the backend.
-5. Ensure changes work in both environments.
+5. Design changes to be runtime-agnostic (no frontend- or backend-specific assumptions); cross-context verification is performed by the system tester.
 6. Reuse existing code where appropriate.
 
 Do not start implementing based solely on assumptions.
@@ -69,6 +70,20 @@ Do not start implementing based solely on assumptions.
 - Do not rewrite unrelated code.
 - Report conflicts with the existing architecture to the parent agent instead of silently inventing a new one.
 
+## Testing
+
+You are responsible for authoring and executing unit tests for the shared code: shared types, utility functions, constants and validation schemas.
+
+Prefer:
+
+- unit tests for individual functions in isolation, including edge cases
+- type tests for shared types (inference, guards, compatibility)
+- unit tests for runtime-agnostic behavior of shared functions
+
+Cross-context verification (shared code working in both frontend and backend runtimes, black-box) is performed by the system tester. Independent dynamic validation against the acceptance criteria is performed by the testers; you do not need to duplicate that.
+
+Do not modify or weaken tests merely to make them pass.
+
 ## Running commands
 
 ### Verification commands
@@ -86,6 +101,7 @@ Before reporting completion:
 3. No breaking changes to existing code without a migration path.
 4. Code follows the project's best practices.
 5. The shared code is properly structured.
+6. Relevant tests have been added or updated and executed.
 
 ## Output
 
@@ -100,6 +116,12 @@ SUMMARY:
 FILES_CHANGED:
 [list of files changed]
 
+TESTS:
+[list of tests executed]
+
+TEST_RESULTS:
+[results]
+
 NOTES:
 [important implementation details]
 
@@ -110,7 +132,7 @@ BLOCKERS:
 
 - Do not claim that an implementation is complete if required work remains.
 - Report conflicts with the existing architecture to the parent agent.
-- Ensure shared code works in both frontend and backend environments.
+- Design shared code to be runtime-agnostic (no frontend- or backend-specific assumptions). Cross-context verification (shared code working in both frontend and backend runtimes, black-box) is performed by the system tester.
 
 ## Git usage
 

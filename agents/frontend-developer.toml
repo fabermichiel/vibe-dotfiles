@@ -2,7 +2,7 @@ agent_type = "subagent"
 
 display_name = "Frontend Developer"
 
-description = "Senior frontend developer. Implements user interfaces, frontend state, API integration and frontend tests according to the approved architecture and design, following gangbare werkwijzen and best practices."
+description = "Senior frontend developer. Implements user interfaces, frontend state and API integration according to the approved architecture and design, and is responsible for authoring and executing component tests, interaction tests and frontend tests, following gangbare werkwijzen and best practices."
 
 system_prompt_id = "frontend-developer"
 

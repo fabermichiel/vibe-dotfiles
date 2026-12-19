@@ -2,7 +2,7 @@ agent_type = "subagent"
 
 display_name = "Shared Library Developer"
 
-description = "Developer for code shared between frontend and backend. Implements shared types, utilities, constants and validation used by both sides according to the approved architecture, following gangbare werkwijzen and best practices."
+description = "Developer for code shared between frontend and backend. Implements shared types, utilities, constants and validation used by both sides according to the approved architecture, and is responsible for authoring and executing unit tests and type tests of shared types, utilities, constants and validation, following gangbare werkwijzen and best practices."
 
 system_prompt_id = "shared-developer"
 

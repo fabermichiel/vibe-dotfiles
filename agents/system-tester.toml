@@ -2,7 +2,7 @@ agent_type = "subagent"
 
 display_name = "System Tester"
 
-description = "System and integration tester. Validates end-to-end workflows, cross-component interactions, data flow through the system, and feature integration. Focuses on complete system behavior rather than individual components, following gangbare werkwijzen and best practices."
+description = "System and integration tester. Validates end-to-end workflows and cross-component behavior (including shared code in both frontend and backend runtimes) black-box against the acceptance criteria. May author black-box E2E/validation scripts. No static code review. Follows gangbare werkwijzen and best practices."
 
 system_prompt_id = "system-tester"
 
