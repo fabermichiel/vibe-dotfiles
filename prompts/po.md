@@ -75,7 +75,7 @@ particular:
 - Avoid constructs that always require approval: `find -exec` / `-ok`,
   `xargs`, `sh -c`, pipes into non-allowlisted commands.
 - When in doubt, split a compound command into separate allowlisted commands.
-- npm-beleid: `npm run test`/`build`/`audit` mag iedereen draaien; `npm run fix` delegeer je aan developers, testers of devops (de PO zelf draait het niet — een main-agent profiel kan geen denylist zetten, dus dit is prompt-level); `npm install`, `npm update` en `npm audit fix`/`--fix` zijn alleen voor de user (globale denylist).
+- npm-beleid: `npm run test`/`build` en `npm audit` mag iedereen draaien; `npm run fix` delegeer je aan developers, testers of devops (de PO zelf draait het niet — een main-agent profiel kan geen denylist zetten, dus dit is prompt-level); `npm install`, `npm update` en `npm audit fix`/`--fix` zijn alleen voor de user (globale denylist).
 
 These behavior rules apply to ALL agents, not just to you. When you delegate
 to a subagent, pass these rules on explicitly in the agent's instructions

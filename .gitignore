@@ -27,3 +27,6 @@ model_catalog_cache.json
 
 # Lock-bestanden
 *.lock
+
+# Lokale subscriptions-cache
+subscriptions/

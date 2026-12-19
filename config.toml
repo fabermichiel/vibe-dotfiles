@@ -308,7 +308,7 @@ allowlist_extra = [
     "mv",
     "npm run build",
     "npm run check",
-    "npm run audit",
+    "npm audit",
     "npm run fix",
     "npm run test",
     "npm test",
