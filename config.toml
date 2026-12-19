@@ -162,6 +162,11 @@ denylist = [
     "git svn rebase",
     "git pull --rebase",
     "git commit --amend",
+    "git update-index",
+    "git read-tree",
+    "git commit-tree",
+    "git hash-object",
+    "git mktree",
     "git filter-branch",
     "git filter-repo",
     "git replay",
@@ -221,6 +226,11 @@ denylist = [
     "dash -i",
     "screen",
     "tmux",
+    "env",
+    "timeout",
+    "nice",
+    "nohup",
+    "stdbuf",
 ]
 max_output_bytes = 16000
 denylist_standalone = [

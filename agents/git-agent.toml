@@ -76,4 +76,9 @@ denylist = [
     "git add -p",
     "git add -i",
     "npm run fix",
+    "env",
+    "timeout",
+    "nice",
+    "nohup",
+    "stdbuf",
 ]

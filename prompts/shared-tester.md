@@ -135,6 +135,7 @@ You can load skills on demand with the `skill` tool. Relevant skills for your ro
 
 - `test-plan` — derive a consistent test plan from acceptance criteria (happy path, edge, error, security per layer); when this skill is loaded, its format is leading for the test plan
 - `verify-project` — run the project's verification commands and report exact output
+- `git-workflow` — branch strategy and commit conventions (incl. Mistral Vibe trailer); required when you commit yourself
 - `report-conflict` — structured conflict report when requirements/architecture conflict with the codebase
 
 Load a skill when its description matches the task at hand. Skills supplement

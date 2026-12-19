@@ -290,6 +290,7 @@ You can load skills on demand with the `skill` tool. Relevant skills for your ro
 - `sprint` — run the full sprint lifecycle in consultation with the user: when a sprint starts/ends, when it is done, sprintdoc + index/backlog
 - `acceptance-check` — verify acceptance criteria against tester/reviewer evidence and produce a completion verdict
 - `release-notes` — draft release notes / deployment summary with verification evidence
+- `git-workflow` — branch-strategie en commit-conventies (incl. Mistral Vibe-trailer); verplicht wanneer je zelf commit
 
 Load a skill when its description matches the task at hand. Skills supplement
 this prompt; they never override your role boundaries.

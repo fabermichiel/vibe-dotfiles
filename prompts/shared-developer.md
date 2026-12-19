@@ -129,6 +129,7 @@ the user's job.
 You can load skills on demand with the `skill` tool. Relevant skills for your role:
 
 - `verify-project` — discover and run the project's own verification commands within the bash allowlist
+- `git-workflow` — branch strategy and commit conventions (incl. Mistral Vibe trailer); required when you commit yourself
 - `report-conflict` — structured conflict report when requirements/architecture conflict with the codebase
 
 Load a skill when its description matches the task at hand. Skills supplement

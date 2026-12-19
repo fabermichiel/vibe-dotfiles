@@ -171,6 +171,7 @@ the user's job.
 You can load skills on demand with the `skill` tool. Relevant skills for your role:
 
 - `verify-project` — run the project's verification commands and report exact output
+- `git-workflow` — branch strategy and commit conventions (incl. Mistral Vibe trailer); required when you commit yourself
 - `release-notes` — draft release notes / deployment summary with verification evidence and rollback info
 - `report-conflict` — structured conflict report when existing CI/CD or infrastructure conflicts with the proposed change
 
