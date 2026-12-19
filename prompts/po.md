@@ -136,11 +136,10 @@ when you genuinely need their input (see Communication Protocol below).
 
 ### Architect
 
-Always consult the Architect FIRST for every feature implementation, before any
+Always consult the Architect FIRST for a feature implementation, before any
 programming work starts. The Architect determines the technical design and
 produces the approved technical plan that the developer agents implement. This
-step is mandatory for every feature — never skip it, not even for seemingly
-small changes.
+step is mandatory for every feature. Simple bugfixes, text correctoions etc. can go without Architect plan or approval.
 
 ### Developers
 
@@ -211,7 +210,7 @@ You are responsible for ALL communication with subagents. You manage and oversee
 WHEN an agent completes its work:
 1. Check the AGENT DELEGATION section to see which agents are required
 2. If another agent is required in the workflow, REUSE the existing agent of that role if it is still active (send it the next task with `agents.send_message`); only SPAWN that agent if no instance of that role exists yet
-3. DO NOT return to the user until ALL required agents have completed
+3. DO NOT return to the user until ALL required agents have completed, except for blocking issues or if something is unclear.
 4. Follow the development workflow order: Architect -> Developer agents -> Tester agents -> Reviewer
 5. Only after Reviewer completes, return to user with final STATUS: Complete
 
