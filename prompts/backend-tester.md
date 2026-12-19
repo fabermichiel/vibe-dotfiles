@@ -140,9 +140,10 @@ You may run only `git add` and `git commit` yourself, plus read-only inspection
 (`git status`, `git log`, `git diff`, `git show`, `git rev-parse`, `git ls-files`,
 `git blame`, `git reflog`). All other git operations — branching, switching,
 merging, stash, fetch/pull, remotes, tags, worktrees, reset, cherry-pick, revert,
-... — are NOT yours: ask the Product Owner to delegate them. Only the PO spawns
-subagents (you never spawn the `git-agent` yourself); branching and merging are
-done only by the `git-agent`, always in consultation with the PO. Never run
+... — are NOT yours: ask the Product Owner to perform them. The PO follows the
+git-workflow skill (safety policy + consultation rule: the PO may merge
+item-branches into the sprint-branch within a sprint; merging the sprint-branch
+into main and all pushes/PRs are always the user's job). Never run
 `git push` or any history-rewriting command yourself; pushing and PRs are always
 the user's job.
 
@@ -152,7 +153,7 @@ You can load skills on demand with the `skill` tool. Relevant skills for your ro
 
 - `test-plan` — derive a consistent test plan from acceptance criteria (happy path, edge, error, security per layer); when this skill is loaded, its format is leading for the test plan
 - `verify-project` — run the project's verification commands and report exact output
-- `git-workflow` — branch strategy and commit conventions (incl. Mistral Vibe trailer); required when you commit yourself
+- `git-workflow` — required for any git operation beyond read-only inspection and git add/commit: safety policy, branch strategy, consultation rule and commit conventions (incl. Mistral Vibe trailer)
 - `report-conflict` — structured conflict report when requirements/architecture conflict with the codebase
 
 Load a skill when its description matches the task at hand. Skills supplement

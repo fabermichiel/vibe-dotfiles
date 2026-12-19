@@ -26,7 +26,7 @@ Een sprint start **pas ná expliciete instemming van de user**. De PO doet een v
 1. De user draagt items aan (features/bugfixes) of vraagt om status.
 2. De PO structureert elk item eerst met de `feature-spec` skill (GOAL, user value, scope, Given/When/Then acceptance criteria, taken, agent-delegatie) — nooit zelf requirements verzinnen.
 3. De PO presenteert het **sprintvoorstel** aan de user: scope (in/out), items met ID's, Definition of Done, branch-strategie, en de geschatte volgorde. Bij meer dan max. 5 items verdeelt de PO over meerdere sprints en meldt dat expliciet als scope-bepaling.
-4. Pas na goedkeuring door de user: sprintdoc schrijven, index + backlog bijwerken, en de git-agent (in samenspraak met de PO) de sprint branch laten aanmaken vanaf `main`.
+4. Pas na goedkeuring door de user: sprintdoc schrijven, index + backlog bijwerken, en de PO de sprint branch zelf aanmaakt vanaf `main` (volgens de git-workflow skill).
 5. Daarna zet de PO de status op 🔵 In development. Vóór die start staat de sprint 📋 Gepland.
 
 Het sprintdoc en de index-rij mogen al als 📋 Gepland worden prepared als onderdeel van het sprintvoorstel (stap 3); de status 🔵 In development volgt pas ná goedkeuring van de user.
@@ -45,7 +45,7 @@ Het sprintdoc en de index-rij mogen al als 📋 Gepland worden prepared als onde
 Volgorde per item: **Architect (goedgekeurd plan) → developer(s) → tester(s) → Reviewer → acceptance-check.**
 
 - Een item krijgt pas ✅ als `acceptance-check` op basis van tester/reviewer-bewijs **COMPLETE** oordeelt — nooit op de claim van de developer alleen.
-- Per item een feature branch vanaf de sprint branch (`sprint/sprint-X-<type>-<naam>`, zie `git-workflow`). Het mergen van de item-branch terug naar de sprint branch gaat altijd via de git-agent in samenspraak met de PO; de PR van de sprint branch naar `main` is aan de user.
+- Per item een feature branch vanaf de sprint branch (`sprint/sprint-X-<type>-<naam>`, zie `git-workflow`). Het mergen van de item-branch terug naar de sprint branch doet de PO (volgens de git-workflow skill); de PR van de sprint branch naar `main` is aan de user.
 - De PO bewaakt de scope en evalueert tussenresultaten; bij problemen gaat het werk terug naar de juiste agent.
 
 ## 5. Wanneer eindigt een sprint — wanneer is deze afgerond?
@@ -82,8 +82,8 @@ Na afronding start een nieuwe sprint alleen als de user daarom vraagt of nieuwe 
    - Scope (in scope / out of scope — expliciet)
    - Items: per item ID + type + probleem + acceptance criteria (Given/When/Then) + status
    - Definition of Done (checklist per item + docs-consistentie)
-   - Agent delegatie (Architect / Developer(s) / Tester(s) / Reviewer / DevOps / Git-agent: nodig of niet)
-5. **Branch-namen** in de sprintdoc vermelden (default, zie git-workflow): sprint branch `sprint/sprint-X` vanaf `main` (PO delegeert de aanmaak aan de git-agent bij sprint-start, in samenspraak), per item `sprint/sprint-X-<type>-<naam>` vanaf de sprint branch — nooit direct vanaf `main`
+   - Agent delegatie (Architect / Developer(s) / Tester(s) / Reviewer / DevOps: nodig of niet; git volgens de git-workflow skill door de PO)
+5. **Branch-namen** in de sprintdoc vermelden (default, zie git-workflow): sprint branch `sprint/sprint-X` vanaf `main` (de PO maakt de branch zelf aan bij sprint-start, volgens de git-workflow skill), per item `sprint/sprint-X-<type>-<naam>` vanaf de sprint branch — nooit direct vanaf `main`
 6. **Indexen bijwerken**: nieuwe rij in de sprint-tabel in `docs/sprints/README.md`; sprint toevoegen onder `## Backlog` in `docs/product/backlog.md` met items + verwijzing naar de sprintdoc. Bij sprint-start: verplaatsen naar "Current sprint" en status 🔵.
 7. **Git**: commit nooit direct op `main`; documentatie/housekeeping buiten een sprint gaat via `misc/<naam>` vanaf `main` (zie git-workflow)
 

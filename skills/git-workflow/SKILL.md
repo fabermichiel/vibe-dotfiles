@@ -1,36 +1,56 @@
 ---
 name: git-workflow
-description: Load when git branch decisions, branch creation, or commit conventions are needed in any project. Project rules (AGENTS.md, project docs) always override the defaults in this skill. Defaults cover the branch strategy (main -> sprint/sprint-X -> sprint/sprint-X-<type>-<naam>), what agents may never do (push/pull/merge/rebase, commits on main), and the commit format with the Mistral Vibe trailer.
+description: Load when any git operation beyond read-only inspection or git add/commit is needed — branch decisions, branch creation, merging, stash, remotes, tags, worktrees, or commit conventions. Contains the git safety policy (never push, never rewrite history, never irreversibly destroy data) and the consultation rule for branching/merging. Project rules (AGENTS.md, project docs) always override the defaults in this skill.
 ---
 
 # Git workflow (project-onafhankelijk, projectregels gaan voor)
 
 ## 0. Eerst: projectregels leidend (ALTIJD stap 1)
 
-- Lees `AGENTS.md` (root en submappen) en projectdocs (bijv. `docs/process/`) op projectafspraken.
-- Een project-specifieke branch-strategie, protected-branch regel of commit-conventie in het project gaat **altijd voor** de defaults hieronder. Bij conflicten: projectregels > deze skill.
+- Lees AGENTS.md (root en submappen) en projectdocs (bijv. docs/process/) op projectafspraken.
+- Een project-specifieke branch-strategie, protected-branch regel of commit-conventie in het project gaat altijd voor de defaults hieronder. Bij conflicten: projectregels > deze skill.
 
-## Universele agent-regels (gelden in elk Vibe-project)
+## 1. Git safety policy (geldt voor iedereen die git draait)
 
-- **Nooit** `git push`, `git pull`, `git merge`, `git rebase`, `git cherry-pick`, `git reset --hard` of andere destructieve/history-herschrijvende git-acties — alleen de user doet git-netwerk-acties en PRs. Uitzondering: de `git-agent` mag lokale undoable git (incl. `fetch`/`pull`/`merge` zonder `--rebase`) **alleen in samenspraak met de PO** — zie de team-afspraak hieronder
-- **Nooit direct committen op de default branch** (`main`/`master`) — al het werk gaat op een branch; merges naar de default branch gaan via PR door de user
-- Branching en merging gaan via de `git-agent` (zie team-afspraak hieronder); agents maken zelf geen branches aan
-- Nooit secrets/API-keys committen
+Nooit pushen of publiceren off-machine. Verboden: git push (alle vormen incl. --force, tags, refspecs), git send-pack, git receive-pack, git send-email, git imap-send, git svn dcommit, git p4 submit, en server-side commando's (git daemon, git http-backend, git cvsserver, git upload-archive). Ook verboden: ext::/fd::-transports, --upload-pack/--exec (willekeurige shell-executie), en het omzeilen van deze regels via aliases, git -c ..., of wrapping in env, timeout, awk, sed, tar, tee of sh -c. Pushen en PRs openen is altijd de user's job.
 
-### Team-afspraak: git-branching en merging via de git-agent
+Nooit history herschrijven en nooit onomkeerbaar data vernietigen. Verboden:
+- git rebase (alle vormen), git svn rebase, git pull --rebase
+- git commit --amend, git filter-branch, git filter-repo, git replay
+- git reset --hard
+- git clean met force-flags (alleen -n dry-run is toegestaan)
+- git checkout -- <path>, git checkout -p, worktree-destroying git restore-vormen (alleen --staged is toegestaan)
+- git checkout <branch> -- <path> (nooit uncommitted work weggooien via een branch-checkout met pad)
+- git stash drop, git stash clear
+- git worktree remove --force
+- git prune, git gc --prune=now, git repack -Ad
+- git reflog expire, git reflog delete (de reflog is het undo-mechanisme)
+- git checkout-index -f, git read-tree -u, git read-tree --reset
+- Interactieve/GUI-frontends: git gui, git gitk, git citool, git instaweb, git mergetool, git difftool, git add -p, git add -i
+- Nooit core.hooksPath, core.fsmonitor, core.pager, filter.* of alias.* zetten via git config; nooit handmatig in .git/ schrijven — hooks en filters zijn code.
 
-- Alleen de **PO** spawn't subagents; andere agents spawnen nooit zelf agents
-- **Branching en merging** doet **alleen de `git-agent`**, en **altijd in samenspraak met de PO** (de PO delegeert via `config_name = "git-agent"`)
-- Alle andere agents mogen zelf alleen `git add`/`git commit` + read-only git-inspectie draaien; alle overige git-acties delegeren ze aan de PO
-- `git push` en PRs doet altijd de user
+Wél toegestaan: alles wat read-only is, of waarvan de effecten omkeerbaar zijn via reflog, stash, index, refs of config — bijv. git log/diff/show/status/blame, git branch (create/-d/-m), git switch/git checkout <branch>, git merge (incl. --abort), git cherry-pick/git revert (incl. --abort), git reset --soft/--mixed, git restore --staged, git stash push/pop/apply/list/show, git tag (create/-d), git worktree add/list/remove, git fetch, git pull (zonder --rebase), git remote (add/remove/set-url), git init, git clone, git submodule (lokale operaties), git bisect (start/reset/run), git notes, git replace (incl. -d), git archive, git bundle, git format-patch, git pack-refs, git am, git sparse-checkout, git rerere, git gc (default prune window), git maintenance (default tasks), en niet-destructieve plumbing.
 
-## Elke wijziging in een commit
+Nooit secrets of API-keys committen.
 
-- **Elke wijziging die een agent aanbrengt moet in een commit landen** op de huidige branch — laat nooit werk uncommitted achter bij het einde van een taak
-- Maak per logische eenheid een eigen, kleine en reviewbare commit (geen bulk-commit van alles in één keer)
-- De agent commit alleen lokaal; push en PR doet de user
+De globale denylist in config.toml handhaaft de harde regels technisch voor alle agents; deze sectie is het beleid erachter. Twijfel je of een operatie omkeerbaar is? Vraag het eerst via ask_user_question voordat je hem uitvoert.
 
-## Default branch-strategie (alleen als het project niets vastlegt)
+## 2. Wie mag wat (rollen en consultatieregel)
+
+- PO: mag zelf lokale, omkeerbare git-operaties uitvoeren volgens deze skill — branches aanmaken/switchen, stash, fetch, en het mergen van item-branches naar de sprint-branch binnen een sprint. Daarnaast git add/git commit en read-only inspectie. Branch-strategie-beslissingen buiten de default in sectie 4: in overleg met de user.
+- Overige agents (developers, testers, devops, architect): alleen git add/git commit plus read-only inspectie; hun agent-profiel (toml-denylist) handhaaft dit technisch. Al het overige git-werk vragen ze aan de PO.
+- Reviewer: strikt read-only git (ook geen git add/git commit).
+- Merging richting main / Acceptatie / Productie (DTAP/OTAP): het mergen van de sprint-branch naar main is altijd de user, via PR — nooit door een agent. Hetzelfde geldt voor elke promotie richting Acceptatie/Productie. Push en PRs zijn altijd de user's job.
+
+## 3. Elke wijziging in een commit
+
+- Elke wijziging die een agent aanbrengt moet in een commit landen op de huidige branch — laat nooit werk uncommitted achter bij het einde van een taak.
+- Maak per logische eenheid een eigen, kleine en reviewbare commit (geen bulk-commit van alles in één keer).
+- De agent commit alleen lokaal; push en PR doet de user.
+
+## 4. Default branch-strategie (alleen als het project niets vastlegt)
+
+Nooit direct committen op de default branch (main/master) — al het werk gaat op een branch; merges naar de default branch gaan via PR door de user (tenzij de user voor het project expliciet anders besluit).
 
 ```
 main                                          # niveau 0 — protected, alleen via PR
@@ -38,23 +58,23 @@ main                                          # niveau 0 — protected, alleen v
     └── sprint/sprint-X-<type>-<naam>         # niveau 2 — item branch, vanaf de sprint branch
 ```
 
-- **Sprint branch** `sprint/sprint-X`: vanaf `main` bij sprint-start (aanmaak via de `git-agent`, in samenspraak met de PO)
-- **Item branch** `sprint/sprint-X-<type>-<naam>`: altijd vanaf de **sprint branch**, nooit direct vanaf `main`. `type` = `feat` | `fix` | `docs` | `misc` | `refactor`; `<naam>` = korte Engelstalige slug met koppeltekens (bijv. `sprint/sprint-6-feat-gedeelde-maandselector`). Let op: **koppelteken, géén slash** (`sprint/sprint-6/feat-...` is fout)
-- **Buiten een sprint**: `misc/<naam>` (documentatie/housekeeping) of `hotfix/<naam>` (kleine fix, fast-track PR naar main), beide vanaf `main`
-- Nooit `git push --force` op `main` of gedeelde sprint branches
+- Sprint branch sprint/sprint-X: vanaf main bij sprint-start (aanmaak door de PO volgens deze skill).
+- Item branch sprint/sprint-X-<type>-<naam>: altijd vanaf de sprint branch, nooit direct vanaf main. type = feat | fix | docs | misc | refactor; <naam> = korte Engelstalige slug met koppeltekens (bijv. sprint/sprint-6-feat-gedeelde-maandselector). Let op: koppelteken, géén slash.
+- Buiten een sprint: misc/<naam> (documentatie/housekeeping) of hotfix/<naam> (kleine fix, fast-track PR naar main), beide vanaf main.
+- Nooit git push --force op main of gedeelde sprint branches.
 
-## Default workflow binnen een sprint
+## 5. Default workflow binnen een sprint
 
-1. Sprint branch `sprint/sprint-X` aanmaken vanaf `main` (bij sprint-start; de PO delegeert de aanmaak aan de `git-agent`, in samenspraak met de PO)
-2. Per item: item-branch `sprint/sprint-X-<type>-<naam>` vanaf de sprint branch
-3. Werk + commits op de item-branch
-4. Merge item-branch → sprint branch (via PR bij groene CI)
-5. Einde sprint: PR `sprint/sprint-X` → `main` door de user
+1. Sprint branch sprint/sprint-X aanmaken vanaf main (bij sprint-start; door de PO volgens deze skill, na akkoord van de user op het sprintplan).
+2. Per item: item-branch sprint/sprint-X-<type>-<naam> vanaf de sprint branch (door de PO).
+3. Werk + commits op de item-branch.
+4. Merge item-branch → sprint branch (door de PO; bij groene CI).
+5. Einde sprint: PR sprint/sprint-X → main door de user.
 
-## Commit-berichten (default)
+## 6. Commit-berichten (default)
 
-- Imperatief, beknopt, in de taal van het project (volg de conventie uit `AGENTS.md`/projectdocs)
-- Altijd met de Mistral Vibe-trailer via heredoc:
+- Imperatief, beknopt, in de taal van het project (volg de conventie uit AGENTS.md/projectdocs).
+- Altijd met de Mistral Vibe-trailer:
 
 ```bash
 git commit -m "<commit message>"
@@ -65,5 +85,5 @@ Co-Authored-By: Mistral Vibe <vibe@mistral.ai>
 
 ## Zie ook
 
-- `AGENTS.md` en projectdocs — project-specifieke afspraken (gaan voor)
-- `sprint` — volledige sprint-levenscyclus (branch-namen horen in de sprintdoc)
+- AGENTS.md en projectdocs — project-specifieke afspraken (gaan voor)
+- sprint — volledige sprint-levenscyclus (branch-namen horen in de sprintdoc)

@@ -21,7 +21,7 @@ Use this skill to run the project's configured verification commands.
   `npm run check`, `npm audit`, `npm run test`, `npm test` en `node <script>` (geen `node -e`). It denies
   `npm install`, `npm update`, `npm audit fix`, `pip`, `curl`, `wget`,
   `git push`, interactive editors, and similar. Note: `npm run fix` is
-  allowlisted globally, but the architect, reviewer and git-agent profiles
+  allowlisted globally, but the architect and reviewer profiles
   deny it — only developers, testers and devops may run it.
 - If a needed command is denied, report BLOCKED with the reason — do not work
   around the denylist.

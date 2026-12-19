@@ -26,7 +26,8 @@ permission = "ask"
 
 # Git: only `git add` / `git commit` (plus read-only inspection like status/log/diff)
 # are allowed for this agent. All other git operations: ask the Product Owner to
-# delegate them to the git-agent (agents/git-agent.toml) — only the PO spawns subagents.
+# perform them — the PO follows the git-workflow skill (skills/git-workflow/SKILL.md).
+# Only the PO spawns subagents.
 [tools.bash]
 denylist = [
     "git branch",

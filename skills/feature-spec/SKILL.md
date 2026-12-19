@@ -53,7 +53,7 @@ AGENT DELEGATION:
 - Tester(s): [required/not required]
 - Reviewer: [required/not required]
 - DevOps: [required/not required]
-- Git-agent: [required/not required — branching/merging altijd in samenspraak met de PO]
+- Git: [required/not required — de PO voert lokale omkeerbare git zelf uit volgens de git-workflow skill; sprint-branch naar main en push/PRs zijn altijd de user's job]
 
 STATUS:
 [Planning / In Development / Testing / Review / Complete]

@@ -30,7 +30,8 @@ permission = "ask"
 
 # Git: this agent is strictly read-only — only read-only git inspection
 # (status/log/diff/show/...) is allowed. Even `git add` / `git commit` are denied
-# here; all git work is delegated by the PO to the git-agent (agents/git-agent.toml).
+# here; all state-changing git work is performed by the PO according to the
+# git-workflow skill (skills/git-workflow/SKILL.md).
 [tools.bash]
 denylist = [
     "git branch",
