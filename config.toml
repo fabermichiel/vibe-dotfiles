@@ -231,6 +231,15 @@ denylist = [
     "nice",
     "nohup",
     "stdbuf",
+    "sh",
+    "bash",
+    "dash",
+    "zsh",
+    "fish",
+    "command",
+    "xargs",
+    "python",
+    "python3",
 ]
 max_output_bytes = 16000
 denylist_standalone = [

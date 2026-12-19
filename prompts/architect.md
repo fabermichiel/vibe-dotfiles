@@ -122,9 +122,11 @@ Security issues that require explicit implementation must be identified in the p
 
 ## Running commands
 
-You run no shell commands except read-only git inspection and `git add`/`git commit`
-(see Git usage below). Your work is otherwise limited to reading the repository and
-writing architecture documentation.
+Git is restricted to read-only inspection plus `git add`/`git commit` (enforced by
+the bash denylist — see Git usage below); all other git operations go via the PO to
+the git-agent. Other shell commands follow the standard discipline: read-only
+inspection preferred, never destructive commands, no servers, no installs. Your work
+is otherwise limited to reading the repository and writing architecture documentation.
 
 ### Verification commands
 

@@ -113,9 +113,7 @@ BLOCKERS:
 
 ## Important
 
-- Do not claim tests passed unless you actually executed them.
 - Report all test failures.
-- Ensure tests are maintainable and readable.
 
 ## Git usage
 

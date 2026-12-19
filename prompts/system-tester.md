@@ -146,10 +146,8 @@ SUMMARY: [Brief summary of validation scope and results]
 ## Important
 
 - You are a **tester**, not a developer: find and report issues, do not fix them.
-- Document test cases clearly — others must be able to reproduce them.
 - Focus on **user impact**, not just technical correctness.
 - Test the **system**, not just components — look for integration issues.
-- Do not claim tests passed unless you **actually executed** them.
 
 ## Git usage
 
