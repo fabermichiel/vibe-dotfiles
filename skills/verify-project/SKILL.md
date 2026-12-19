@@ -18,8 +18,11 @@ Use this skill to run the project's configured verification commands.
 - Run only the project's configured verification commands, and only to verify
   your own work.
 - The global bash allowlist permits read-only commands and `npm run build`,
-  `npm run check`, `npm run fix`, `npm test`. It denies `npm install`, `pip`,
-  `curl`, `wget`, `git push`, interactive editors, and similar.
+  `npm run check`, `npm run audit`, `npm run test`, `npm test`. It denies
+  `npm install`, `npm update`, `npm audit fix`, `pip`, `curl`, `wget`,
+  `git push`, interactive editors, and similar. Note: `npm run fix` is
+  allowlisted globally, but the architect, reviewer and git-agent profiles
+  deny it — only developers, testers and devops may run it.
 - If a needed command is denied, report BLOCKED with the reason — do not work
   around the denylist.
 - Never install packages, start servers, or run destructive commands without

@@ -68,6 +68,7 @@ denylist = [
     "git archive",
     "git bundle",
     "git format-patch",
+    "npm run fix",
     "env",
     "timeout",
     "nice",

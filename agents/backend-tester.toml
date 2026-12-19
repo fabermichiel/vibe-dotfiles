@@ -65,7 +65,6 @@ denylist = [
     "git push",
     "git rebase",
     "git commit --amend",
-    "npm run fix",
     "git archive",
     "git bundle",
     "git format-patch",

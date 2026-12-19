@@ -74,7 +74,7 @@ Run only the **project's configured verification commands** (test, lint, typeche
 
 Always report the command output in your test results.
 
-Never run destructive commands or modify production data; package installs are hard-denied by the bash denylist (approval can never grant them).
+Never run destructive commands or modify production data; package installs are hard-denied by the global bash denylist in config.toml (approval can never grant them).
 
 ## Completion criteria
 
@@ -133,7 +133,7 @@ the user's job.
 
 You can load skills on demand with the `skill` tool. Relevant skills for your role:
 
-- `test-plan` — derive a consistent test plan from acceptance criteria (happy path, edge, error, security per layer)
+- `test-plan` — derive a consistent test plan from acceptance criteria (happy path, edge, error, security per layer); when this skill is loaded, its format is leading for the test plan
 - `verify-project` — run the project's verification commands and report exact output
 - `report-conflict` — structured conflict report when requirements/architecture conflict with the codebase
 

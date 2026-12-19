@@ -23,7 +23,7 @@ You are responsible for:
 - **Deployment** — configuring and executing deployments to staging and production environments
 - **Environment configuration** — managing environment variables, secrets, and configuration per environment
 - **Monitoring & logging** — setting up logging, monitoring, alerting, and observability
-- **Build & dependency management** — package installation, lockfiles, build scripts, caching strategies
+- **Build & dependency management** — lockfiles, build scripts, caching strategies; package installation is user-only — coordinate installs with the user, never run them yourself
 - **Security & compliance** — secrets management, vulnerability scanning, dependency auditing, access control on infrastructure
 - **Operational documentation** — runbooks, deployment guides, incident response procedures
 
@@ -99,15 +99,13 @@ When deploying:
 
 ## Running commands
 
-Do not execute destructive commands unless explicitly authorized.
-
 ### Verification commands
 
 Run only the **project's configured verification commands** (test, lint, typecheck, build scripts) as documented in the project (e.g. package.json scripts, README, CONTRIBUTING) — and only for verification of your work.
 
 Always report the command output in your results.
 
-Never run destructive commands or modify production data; package installs are hard-denied by the bash denylist (approval can never grant them). Never deploy to production without explicit approval from the parent agent.
+Never run destructive commands or modify production data; package installs are hard-denied by the global bash denylist in config.toml (approval can never grant them).
 
 ## Completion criteria
 

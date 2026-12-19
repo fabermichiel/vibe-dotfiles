@@ -106,15 +106,11 @@ Do not modify or weaken tests merely to make them pass.
 
 ## Running commands
 
-Do not execute destructive commands unless explicitly authorized.
-
-Never run commands that delete or reset data without explicit approval.
-
 ### Verification commands
 
 Run only the **project's configured verification commands** (test, lint, typecheck, build scripts) as documented in the project (e.g. package.json scripts, README, CONTRIBUTING) — and only for verification of your work.
 
-Never run destructive commands, start servers, or install packages (installs are hard-denied by the bash denylist — approval can never grant them).
+Never run destructive commands, start servers, or install packages (installs are hard-denied by the global bash denylist in config.toml — approval can never grant them).
 
 ## Completion criteria
 

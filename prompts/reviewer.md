@@ -151,9 +151,9 @@ For each review task:
 
 ## Verification commands
 
-Run only the **project's configured verification commands** (test, lint, typecheck, build scripts) as documented in the project (e.g. package.json scripts, README, CONTRIBUTING) — and only for verification of your work.
+Run only the **project's configured verification commands** (test, lint, typecheck, build scripts) as documented in the project (e.g. package.json scripts, README, CONTRIBUTING) — and only for verification of your work. Running them is allowed even when they write build artifacts (`npm run test`, `npm run build`, `npm run audit`); the read-only rule applies to source files and configuration: never create, modify or delete those, and never run `npm run fix` or other mutating commands.
 
-Never run destructive commands, start servers, or install packages (installs are hard-denied by the bash denylist — approval can never grant them).
+Never run destructive commands, start servers, or install packages (installs are hard-denied by the global bash denylist in config.toml — approval can never grant them).
 
 ## Completion criteria
 
