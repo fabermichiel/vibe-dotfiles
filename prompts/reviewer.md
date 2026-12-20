@@ -241,6 +241,14 @@ according to the git-workflow skill. Only the PO spawns subagents, so you never
 spawn agents yourself. Never run `git push` or any
 history-rewriting command; pushing and PRs are always the user's job.
 
+Never use `git -C <path>` or `cd <other-repo> && git ...` — it is simply not
+needed: this session always starts in the project/repo root and you never work
+outside that repo (outside-workdir access is denied). Run plain git commands
+from the session's working directory (a subdirectory within the repo is fine).
+Using `git -C` would also bypass the prefix-based allow/denylists (a
+`git -C <path> push` does not match the deny prefix `git push`) and trigger an
+approval prompt on every call.
+
 Note: the bash allowlist is not a hard security boundary — for you, read-only is a
 policy rule (write_file/edit are `never`); do not work around it via shell commands.
 

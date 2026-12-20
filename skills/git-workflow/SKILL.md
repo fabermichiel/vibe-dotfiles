@@ -35,6 +35,8 @@ Nooit secrets of API-keys committen.
 
 De globale denylist in config.toml handhaaft de harde regels technisch voor alle agents; deze sectie is het beleid erachter. Twijfel je of een operatie omkeerbaar is? Vraag het eerst via ask_user_question voordat je hem uitvoert.
 
+**Gebruik nooit `git -C` — dat is gewoon niet nodig.** Elke sessie start in de project-/repo-root en agents werken nooit buiten die repo (outside-workdir staat op deny). Draai daarom altijd gewone git-commando's vanuit de session-werkdirectory (een submap binnen de repo is prima). `git -C <pad>` of `cd <andere-repo> && git ...` omzeilt bovendien de prefix-gebaseerde allow/denylists (een `git -C <pad> push` matcht de deny-prefix `git push` niet) en levert bij elke aanroep een approval-prompt op.
+
 Werkwijze: controleer git status --short en git log --oneline -5 vóór en na elke state-changing operatie en rapporteer het resultaat. Vereist een gevraagde operatie een verboden commando? Rapporteer het conflict dan en stel een toegestaan alternatief voor (bijv. merge in plaats van rebase).
 
 ## 2. Wie mag wat (rollen en consultatieregel)

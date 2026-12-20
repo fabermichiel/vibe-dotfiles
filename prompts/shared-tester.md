@@ -121,6 +121,14 @@ into main and all pushes/PRs are always the user's job). Never run
 `git push` or any history-rewriting command yourself; pushing and PRs are always
 the user's job.
 
+Never use `git -C <path>` or `cd <other-repo> && git ...` — it is simply not
+needed: this session always starts in the project/repo root and you never work
+outside that repo (outside-workdir access is denied). Run plain git commands
+from the session's working directory (a subdirectory within the repo is fine).
+Using `git -C` would also bypass the prefix-based allow/denylists (a
+`git -C <path> push` does not match the deny prefix `git push`) and trigger an
+approval prompt on every call.
+
 ## Skills
 
 You can load skills on demand with the `skill` tool. Relevant skills for your role:
