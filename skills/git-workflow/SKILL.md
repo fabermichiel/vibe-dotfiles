@@ -41,7 +41,7 @@ Werkwijze: controleer git status --short en git log --oneline -5 vóór en na el
 
 ## 2. Wie mag wat (rollen en consultatieregel)
 
-- PO: mag zelf lokale, omkeerbare git-operaties uitvoeren volgens deze skill — branches aanmaken/switchen, stash, fetch, en het mergen van item-branches naar de sprint-branch binnen een sprint. Daarnaast git add/git commit en read-only inspectie. Branch-strategie-beslissingen buiten de default in sectie 4: in overleg met de user. Deze opsomming is niet limitatief; de regel is: alles wat lokaal en omkeerbaar is volgens sectie 1, met als harde grens dat mergen richting main/Acceptatie/Productie en pushen altijd het werk van de user is (via PR).
+- PO: mag zelf lokale, omkeerbare git-operaties uitvoeren volgens deze skill — branches aanmaken/switchen, stash, fetch, en het mergen van item-branches naar de sprint-branch binnen een sprint **(na expliciete keuze van de user voor lokale merge; anders pusht de user de branch en maakt zelf een PR op GitHub)**. Daarnaast git add/git commit en read-only inspectie. Branch-strategie-beslissingen buiten de default in sectie 4: in overleg met de user. Deze opsomming is niet limitatief; de regel is: alles wat lokaal en omkeerbaar is volgens sectie 1, met als harde grens dat mergen richting main/Acceptatie/Productie en pushen altijd het werk van de user is (via PR).
 - Overige agents (developers, testers, devops, architect): alleen git add/git commit plus read-only inspectie; hun agent-profiel (toml-denylist) handhaaft dit technisch. Al het overige git-werk vragen ze aan de PO.
 - Reviewer: strikt read-only git (ook geen git add/git commit).
 - Merging richting main / Acceptatie / Productie (DTAP/OTAP): het mergen van de sprint-branch naar main is altijd de user, via PR — nooit door een agent. Hetzelfde geldt voor elke promotie richting Acceptatie/Productie. Push en PRs zijn altijd de user's job.
@@ -72,7 +72,7 @@ main                                          # niveau 0 — protected, alleen v
 1. Sprint branch sprint/sprint-X aanmaken vanaf main (bij sprint-start; door de PO volgens deze skill, na akkoord van de user op het sprintplan).
 2. Per item: item-branch sprint/sprint-X-<type>-<naam> vanaf de sprint branch (door de PO).
 3. Werk + commits op de item-branch.
-4. Merge item-branch → sprint branch (door de PO; bij groene CI).
+4. Merge item-branch → sprint branch: de PO vraagt de user welke route gewenst is — **lokaal mergen door de PO** (bij groene CI) of **user pusht de item-branch en maakt zelf een PR op GitHub** (item-branch → sprint branch). De PO pusht nooit zelf.
 5. Einde sprint: PR sprint/sprint-X → main door de user.
 
 ## 6. Commit-berichten (default)
