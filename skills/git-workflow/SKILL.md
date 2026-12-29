@@ -66,14 +66,15 @@ main                                          # niveau 0 — protected, alleen v
 - Item branch sprint/sprint-X-<type>-<naam>: altijd vanaf de sprint branch, nooit direct vanaf main. type = feat | fix | docs | misc | refactor; <naam> = korte Engelstalige slug met koppeltekens (bijv. sprint/sprint-6-feat-gedeelde-maandselector). Let op: koppelteken, géén slash.
 - Buiten een sprint: misc/<naam> (documentatie/housekeeping) of hotfix/<naam> (kleine fix, fast-track PR naar main), beide vanaf main.
 - Nooit git push --force op main of gedeelde sprint branches.
+- **Altijd een merge-commit bij elke merge — nooit fast-forward.** Lokale merges doe je met `git merge --no-ff <branch>`; bij PRs (bijv. sprint branch → main) kies je voor een merge-commit, geen squash- of fast-forward-merge. Zo blijft de branch-structuur (item → sprint → main) altijd zichtbaar in de history.
 
 ## 5. Default workflow binnen een sprint
 
 1. Sprint branch sprint/sprint-X aanmaken vanaf main (bij sprint-start; door de PO volgens deze skill, na akkoord van de user op het sprintplan).
 2. Per item: item-branch sprint/sprint-X-<type>-<naam> vanaf de sprint branch (door de PO).
 3. Werk + commits op de item-branch.
-4. Merge item-branch → sprint branch: de PO vraagt de user welke route gewenst is — **lokaal mergen door de PO** (bij groene CI) of **user pusht de item-branch en maakt zelf een PR op GitHub** (item-branch → sprint branch). De PO pusht nooit zelf.
-5. Einde sprint: PR sprint/sprint-X → main door de user.
+4. Merge item-branch → sprint branch: de PO vraagt de user welke route gewenst is — **lokaal mergen door de PO** (met `git merge --no-ff`, bij groene CI) of **user pusht de item-branch en maakt zelf een PR op GitHub** (item-branch → sprint branch, gemerged met een merge-commit). De PO pusht nooit zelf.
+5. Einde sprint: PR sprint/sprint-X → main door de user (gemerged met een merge-commit, geen squash/fast-forward).
 
 ## 6. Commit-berichten (default)
 
