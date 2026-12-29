@@ -64,7 +64,8 @@ Na afronding start een nieuwe sprint alleen als de user daarom vraagt of nieuwe 
 
 ## 6. Defaults (als het project niets specificeert)
 
-- Sprintdocs: `docs/sprints/sprint-X-<slug>.md` + index `docs/sprints/README.md` (tabel: Sprint | Titel | Items | Status | Doc)
+- Sprintdocs: `docs/sprints/sprint-X.md` + index `docs/sprints/README.md` (tabel: Sprint | Items | Status | Doc)
+- Sprint-benaming: **uitsluitend `sprint-<nummer>`** — nooit een slug, samenvatting of titel in de naam (niet in de bestandsnaam van het sprintdoc, niet in de branch-naam, niet in de index). Item-branches houden hun eigen suffix (`sprint/sprint-X-<type>-<naam>`).
 - Backlog: `docs/product/backlog.md`
 - Maximaal **5 items per sprint** (features + bugfixes samen)
 - Item-ID's: `FEAT-xxx` / `BUG-xxx` / `DEVOPS-xxx`, opvolgend per prefix — volg het bestaande scheme van het project (bijv. mét jaartal: `FEAT-2026-009`)
@@ -74,7 +75,7 @@ Na afronding start een nieuwe sprint alleen als de user daarom vraagt of nieuwe 
 
 ## 7. Sprint aanmaken (stappen na goedkeuring user)
 
-1. **Sprintnummer**: hoogste bestaand nummer in `docs/sprints/` + 1; kies een korte slug voor de bestandsnaam (`sprint-6-gedeelde-maandselector.md`)
+1. **Sprintnummer**: hoogste bestaand nummer in `docs/sprints/` + 1; de bestandsnaam is uitsluitend `sprint-<nummer>.md` (bijv. `sprint-6.md`) — geen slug, samenvatting of titel
 2. **Item-ID's** toekennen per prefix (volg bestaand scheme)
 3. **Per item de `feature-spec` skill** toegepast (zie stap 2 in sectie 2)
 4. **Sprintdoc schrijven** met deze secties:
